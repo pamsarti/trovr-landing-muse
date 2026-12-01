@@ -315,7 +315,20 @@ function Newsletter() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder={t.newsletter.emailPlaceholder}
-              className="flex-1 border border-paper/40 bg-paper/10 px-4 py-3 text-base text-paper placeholder:text-paper/60 backdrop-blur focus:border-paper focus:outline-none"
+              className="min-w-0 flex-1 border border-paper/40 bg-paper/10 px-4 py-3 text-base text-paper placeholder:text-paper/60 backdrop-blur focus:border-paper focus:outline-none"
+              style={{ borderRadius: 2 }}
+            />
+            <label htmlFor="about-newsletter-phone" className="sr-only">
+              WhatsApp com DDD
+            </label>
+            <input
+              id="about-newsletter-phone"
+              name="phone"
+              type="tel"
+              autoComplete="tel"
+              required
+              placeholder="WhatsApp com DDD"
+              className="min-w-0 flex-1 border border-paper/40 bg-paper/10 px-4 py-3 text-base text-paper placeholder:text-paper/60 backdrop-blur focus:border-paper focus:outline-none"
               style={{ borderRadius: 2 }}
             />
             <button

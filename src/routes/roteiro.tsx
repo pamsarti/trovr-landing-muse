@@ -201,6 +201,16 @@ function ItineraryPage() {
                   className="form-field"
                 />
               </Field>
+              <Field label="WhatsApp com DDD" id="phone">
+                <input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  autoComplete="tel"
+                  required
+                  className="form-field"
+                />
+              </Field>
 
               <div className="grid gap-6 sm:grid-cols-2">
                 <Field label="Qual é o seu perfil?" id="profile">

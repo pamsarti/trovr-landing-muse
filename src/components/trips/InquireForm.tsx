@@ -83,11 +83,12 @@ export function InquireForm({
         </label>
       </p>
       <h2>{soon ? "Receba novidades sobre o kitesurf a bordo" : tripId ? "Vamos falar sobre essa experiência?" : "Conte o que você quer viver"}</h2>
-      <p className="mt-3 text-stone">{soon ? "Deixe seu e-mail para receber novidades quando a viagem ganhar forma." : "Compartilhe o que você tem em mente. A conversa começa com a experiência que você quer viver."}</p>
+      <p className="mt-3 text-stone">{soon ? "Deixe seu contato para receber novidades quando a viagem ganhar forma." : "Compartilhe o que você tem em mente. A conversa começa com a experiência que você quer viver."}</p>
       {!soon && <ContactChannels context={tripName} />}
       <div className="mt-6 grid gap-4">
         <Field name="name" label="Nome" required />
         <Field name="email" label="E-mail" type="email" required />
+        <Field name="phone" label="WhatsApp com DDD" type="tel" required />
         {!soon && (
           <>
             {!tripId && (
@@ -157,6 +158,7 @@ function Field({
         id={"inquiry-" + name}
         name={name}
         type={type}
+        autoComplete={type === "tel" ? "tel" : undefined}
         required={required}
         placeholder={placeholder}
         className="mt-2 w-full border border-stone/30 bg-transparent px-3 py-2 font-serif text-base text-ink focus:border-ink focus:outline-none"

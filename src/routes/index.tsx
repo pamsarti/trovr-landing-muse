@@ -456,7 +456,19 @@ function Newsletter() {
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               placeholder={t.newsletter.emailPlaceholder}
-              className="min-h-12 flex-1 rounded-full border border-paper/50 bg-paper/10 px-6 text-base text-paper placeholder:text-paper/60 focus:border-paper focus:outline-none"
+              className="min-h-12 min-w-0 flex-1 rounded-full border border-paper/50 bg-paper/10 px-6 text-base text-paper placeholder:text-paper/60 focus:border-paper focus:outline-none"
+            />
+            <label htmlFor="newsletter-phone" className="sr-only">
+              WhatsApp com DDD
+            </label>
+            <input
+              id="newsletter-phone"
+              name="phone"
+              type="tel"
+              autoComplete="tel"
+              required
+              placeholder="WhatsApp com DDD"
+              className="min-h-12 min-w-0 flex-1 rounded-full border border-paper/50 bg-paper/10 px-6 text-base text-paper placeholder:text-paper/60 focus:border-paper focus:outline-none"
             />
             <button
               type="submit"

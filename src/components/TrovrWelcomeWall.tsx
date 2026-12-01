@@ -363,6 +363,19 @@ export function TrovrWelcomeWall() {
                         className="form-field"
                       />
                     </div>
+                    <div className="sm:col-span-2">
+                      <label htmlFor="compass-phone" className="mb-2 block text-sm text-coffee">
+                        WhatsApp com DDD
+                      </label>
+                      <input
+                        id="compass-phone"
+                        name="phone"
+                        type="tel"
+                        autoComplete="tel"
+                        required
+                        className="form-field"
+                      />
+                    </div>
                     <button
                       type="submit"
                       disabled={submitting}
