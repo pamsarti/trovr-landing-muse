@@ -1,3 +1,5 @@
+import { EXPERIENCE_IDS, TRIP_PRESENTATION } from "@/lib/trip-presentation";
+import { CarouselControls } from "@/components/trips/CarouselControls";
 import { ExperienceGrid, HowToTravel, ExperienceAbout } from "@/components/trips/ExperienceSections";
 import { InquireForm } from "@/components/trips/InquireForm";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -59,12 +61,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const HERO_SLIDES = [
-  { id: "chicama-surfe", caption: "Surfar a longa esquerda de Chicama · Puerto Malabrigo, Peru" },
-  { id: "tonga-jubartes", caption: "Sair de barco para nadar com baleias jubartes · Tonga" },
-  { id: "providencia-tubaroes", caption: "Mergulhar com tubarões em Providencia · Colômbia" },
-  { id: "kite-a-bordo", caption: "Praticar kitesurf em uma viagem a bordo" },
-];
+const HERO_SLIDES = EXPERIENCE_IDS.map((id) => ({ id, caption: [TRIP_PRESENTATION[id]?.title, TRIP_PRESENTATION[id]?.place].filter(Boolean).join(" · ") }));
 
 const slidesWithPhotos = HERO_SLIDES.flatMap(({ id, caption }) => {
   const photo = TRIP_HERO_PHOTOS[id];
@@ -175,30 +172,7 @@ function Hero() {
         </div>
 
         <div className="mt-2 flex items-center justify-end text-paper">
-          <div role="group" aria-label="Escolher experiência" className="flex min-w-0">
-            {slides.map((slide, index) => (
-              <button
-                key={slide.src}
-                type="button"
-                aria-label={slide.caption}
-                aria-pressed={index === active}
-                onClick={() => { setActive(index); setPaused(true); }}
-                className="flex h-11 w-8 min-w-0 items-center justify-center rounded-full transition-colors hover:bg-paper/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-paper sm:w-11"
-              >
-                <span aria-hidden className={index === active ? "size-2 rounded-full bg-paper" : "size-1.5 rounded-full bg-paper/60"} />
-              </button>
-            ))}
-          </div>
-          {!reduceMotion && (
-            <button
-              type="button"
-              onClick={() => setPaused((value) => !value)}
-              className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-paper transition-colors hover:bg-paper/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
-              aria-label={paused ? t.home.playGallery : t.home.pauseGallery}
-            >
-              {paused ? <Play aria-hidden className="size-4 translate-x-px" /> : <Pause aria-hidden className="size-4" />}
-            </button>
-          )}
+          <CarouselControls items={slides.map((slide) => ({ id: slide.id, label: slide.caption }))} active={active} onSelect={(index) => { setActive(index); setPaused(true); }} paused={paused} onToggle={() => setPaused((value) => !value)} hidePlayback={reduceMotion} />
         </div>
       </div>
     </section>

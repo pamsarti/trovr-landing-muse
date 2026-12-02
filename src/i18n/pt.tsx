@@ -368,7 +368,7 @@ export const pt = {
       "Descubra experiências de esporte e natureza para viajar por conta própria ou em grupo. Conheça a curadoria da Trovr e converse sobre sua próxima viagem.",
     homeTitle: "Trovr | Viagens de esporte e natureza",
     homeDescription:
-      "Surfe em Chicama, nade com jubartes em Tonga ou mergulhe em Providencia. Conheça as experiências da Trovr para viajar por conta própria ou em grupo.",
+      "Kite Safari no Egito e nas Maldivas em 2027, surf em Chicama, jubartes em Tonga e mergulho em Providencia. Conheça as viagens da Trovr.",
     aboutTitle: "Sobre a Trovr | Viagens de esporte e natureza",
     aboutDescription:
       "Conheça a história da Trovr e como selecionamos experiências de esporte e natureza para conectar você a quem conhece cada destino de perto.",
@@ -377,7 +377,7 @@ export const pt = {
       "Artigos, notícias, guias, cultura local e experiências para conhecer destinos além dos pontos turísticos e planejar viagens fora do óbvio.",
     tripsTitle: "Viagens por esporte, experiência e conceito | Trovr",
     tripsDescription:
-      "Conheça as experiências da Trovr ligadas ao mar, do surfe em Chicama ao mergulho com tubarões em Providencia.",
+      "Conheça o Kite Safari no Egito e nas Maldivas em 2027, com datas, cabines e valores, além das experiências de surf, baleias e mergulho da Trovr.",
     comingSoonTitle: "Em Breve — Trovr",
     comingSoonDescription: "Esta expedição chega em breve.",
   },

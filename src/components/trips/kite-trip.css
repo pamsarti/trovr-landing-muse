@@ -82,3 +82,48 @@
 .kite-contact-email .experience-form h2 { font-size: 1.8rem; }
 .kite-contact-brand { margin-top: 64px; font-family: var(--font-serif); font-size: 1.5rem; letter-spacing: .04em; }
 @media (max-width: 480px) { .kite-contact-actions { gap: 12px; } .kite-contact-actions :is(a, button) { padding-inline: 10px; gap: 8px; } }
+
+/* As duas saídas compartilham a composição de kite aprovada. */
+.safari-facts { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px 24px; margin-top: 28px; }
+.safari-facts dt { font: 500 .7rem/1.4 system-ui,sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+.safari-facts dd { margin: 6px 0 0; font-size: 1rem; line-height: 1.5; color: var(--stone); }
+.safari-fact-wide { grid-column: 1/-1; }
+.safari-rhythm .kite-kicker { margin-bottom: 6px; font-size: .65rem; color: var(--stone); }
+.safari-route { padding-bottom: clamp(48px,6vw,80px); }
+.kite-page .safari-route h2 { font-size: clamp(2.2rem,4.3vw,3.7rem); }
+.safari-route .kite-lead { max-width: 780px; }
+.safari-note { margin-top: 20px; font-size: .88rem; line-height: 1.6; color: var(--stone); }
+.safari-food-copy { margin: 0 auto 36px; text-align: center; }
+.safari-ship { min-height: 85svh; }
+.safari-ship > img { object-position: center 40%; }
+.safari-inclusions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px 40px; margin-top: 28px; text-align: left; }
+.safari-inclusions > div { padding-top: 16px; border-top: 1px solid var(--line); }
+.safari-inclusions dt { font-size: 1.25rem; }
+.safari-inclusions dd { margin: 8px 0 0; color: var(--stone); line-height: 1.6; }
+.safari-extras { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.safari-cabins-section { background: #f0ece4; }
+.safari-cabins { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; margin-top: 36px; }
+.safari-cabins-two { max-width: 920px; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.safari-cabin { background: var(--paper); border: 1px solid var(--line); }
+.safari-cabin > img { aspect-ratio: 4/3; }
+.safari-cabin-copy { padding: 24px; }
+.kite-page .safari-cabin h3 { font-size: 1.8rem; font-weight: 390; margin-bottom: 12px; }
+.safari-cabin-copy .kite-kicker { line-height: 1.6; font-size: .65rem; }
+.safari-cabin-copy > p { line-height: 1.6; }
+.safari-price { font-size: clamp(1.6rem,2.4vw,2.2rem); font-variant-numeric: tabular-nums; margin-top: 24px; }
+.safari-price span { display: block; font-size: .85rem; }
+.safari-cabin .experience-button { display: inline-flex; align-items: center; min-height: 44px; margin-top: 24px; }
+.safari-faq { margin-top: 40px; }
+.safari-faq details { border-top: 1px solid var(--line); padding: 20px 0; }
+.safari-faq summary { cursor: pointer; font-size: 1.15rem; }
+.safari-faq details p { max-width: 760px; color: var(--stone); margin-top: 12px; }
+.kite-contact-email .contact-channels { display: none; }
+@media(max-width:700px) {
+  .safari-inclusions,.safari-extras,.safari-cabins,.safari-cabins-two { grid-template-columns: 1fr; }
+  .safari-cabins { max-width: 440px; margin-inline: auto; }
+  .safari-ship { min-height: 78svh; }
+  .safari-ship > img { object-position: 55% center; }
+}
+.safari-cabin { display: flex; flex-direction: column; }
+.safari-cabin-copy { flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
+.safari-cabin .safari-price { margin-top: auto; padding-top: 24px; }

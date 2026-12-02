@@ -1,18 +1,20 @@
 import { useState, type FormEvent } from "react";
 import { useT } from "@/i18n/useT";
 import { ContactChannels } from "@/components/ContactChannels";
-import { TRIP_PRESENTATION } from "@/lib/trip-presentation";
+import { EXPERIENCE_IDS, TRIP_PRESENTATION } from "@/lib/trip-presentation";
 
 export function InquireForm({
   tripId,
   tripName,
   operator,
   soon = false,
+  anchorId,
 }: {
   tripId?: string;
   tripName?: string;
   operator?: string;
   soon?: boolean;
+  anchorId?: string;
 }) {
   const t = useT();
   const [company, setCompany] = useState("");
@@ -70,7 +72,7 @@ export function InquireForm({
       data-netlify="true"
       netlify-honeypot="bot-field"
       onSubmit={onSubmit}
-      id={tripId ? "interesse" : "contato"}
+      id={anchorId ?? (tripId ? "interesse" : "contato")}
       className="experience-form mt-12"
     >
       <input type="hidden" name="form-name" value="inquiry" />
@@ -95,9 +97,7 @@ export function InquireForm({
               <label>Qual experiência chamou sua atenção?
                 <select name="trip_name" className="experience-field">
                   <option>Ainda estou explorando</option>
-                  {Object.entries(TRIP_PRESENTATION).map(([id, trip]) =>
-                    trip && <option key={id}>{trip.title}</option>
-                  )}
+                  {EXPERIENCE_IDS.map((id) => <option key={id}>{TRIP_PRESENTATION[id]?.title}</option>)}
                 </select>
               </label>
             )}

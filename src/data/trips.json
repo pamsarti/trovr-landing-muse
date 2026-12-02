@@ -120,7 +120,8 @@
     "image": "/images/hero/kite-licensed.webp",
     "detail": "Você dorme no barco e navega entre pontos de kitesurf. O vento ajuda a decidir onde parar e quando entrar na água. Depois da sessão, você volta para o barco, que segue com você até o próximo ponto.",
     "seoDescription": "Veja como funciona uma viagem de kitesurf a bordo, com hospedagem no barco e navegação entre pontos de prática conforme o vento.",
-    "seoTitle": "Viagem de kitesurf a bordo | Trovr"
+    "seoTitle": "Viagem de kitesurf a bordo | Trovr",
+    "hidden": true
   },
   {
     "id": "serengeti-balao",
@@ -162,5 +163,45 @@
     "detail": "Em Providencia, no Caribe colombiano, você sai de barco para mergulhar com cilindro. O percurso passa por recifes de coral e, dependendo do ponto, por paredões submersos. É nesse ambiente que você pode avistar tubarões cruzando o recife durante o mergulho.",
     "seoDescription": "Saiba como é sair de barco para mergulhar com cilindro nos recifes de Providencia, na Colômbia, onde há registros de tubarões.",
     "seoTitle": "Mergulho com tubarões em Providencia | Trovr"
+  },
+  {
+    "id": "kite-safari-egito-2027",
+    "activity": "kite",
+    "destination": "Kite Safari no Egito",
+    "country": "Egito",
+    "continent": "África",
+    "summary": "Sete noites no Heaven Liberty, navegando entre ilhas do Mar Vermelho para velejar.",
+    "operator": "",
+    "operator_url": "",
+    "duration_days": 8,
+    "season": "September 2027",
+    "price_range": "A partir de R$ 12.000,00 por pessoa",
+    "level": "",
+    "source_url": "",
+    "status": "active",
+    "image": "/images/kite-2027/egito-hero.webp",
+    "detail": "Sete noites no Heaven Liberty, navegando entre ilhas do Mar Vermelho para velejar.",
+    "seoTitle": "Kite Safari no Egito 2027 | Trovr",
+    "seoDescription": "Sete noites no Heaven Liberty, navegando entre ilhas do Mar Vermelho para velejar."
+  },
+  {
+    "id": "kite-safari-maldivas-2027",
+    "activity": "kite",
+    "destination": "Kite Safari nas Maldivas",
+    "country": "Maldivas",
+    "continent": "Ásia",
+    "summary": "Duas saídas de sete noites no Adora, entre velejos, snorkel e ilhas das Maldivas.",
+    "operator": "",
+    "operator_url": "",
+    "duration_days": 8,
+    "season": "September–October 2027",
+    "price_range": "A partir de US$ 3.654,00 por pessoa",
+    "level": "",
+    "source_url": "",
+    "status": "active",
+    "image": "/images/kite-2027/maldivas-hero.webp",
+    "detail": "Duas saídas de sete noites no Adora, entre velejos, snorkel e ilhas das Maldivas.",
+    "seoTitle": "Kite Safari nas Maldivas 2027 | Trovr",
+    "seoDescription": "Duas saídas de sete noites no Adora, entre velejos, snorkel e ilhas das Maldivas."
   }
 ]

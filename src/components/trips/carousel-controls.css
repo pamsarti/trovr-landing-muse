@@ -1,0 +1,8 @@
+.trip-carousel-controls { display: inline-flex; align-items: center; max-width: 100%; padding: 2px 6px; border: 1px solid rgb(255 255 255 / .16); border-radius: 999px; background: rgb(12 28 30 / .24); backdrop-filter: blur(12px); color: #fff; }
+.trip-carousel-controls button { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 40px; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 999px; background: transparent; color: inherit; cursor: pointer; }
+.trip-carousel-dot span { width: 6px; height: 6px; border-radius: 999px; background: rgb(255 255 255 / .5); transition: width 180ms ease,background-color 180ms ease; }
+.trip-carousel-dot[aria-pressed="true"] span { width: 22px; background: #fff; }
+.trip-carousel-controls button:hover { background: rgb(255 255 255 / .1); }
+.trip-carousel-controls button:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+.trip-carousel-play { margin-left: 2px; }
+@media(prefers-reduced-motion:reduce) { .trip-carousel-dot span { transition: none; } }

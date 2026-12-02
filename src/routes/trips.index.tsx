@@ -1,3 +1,4 @@
+import { CarouselControls } from "@/components/trips/CarouselControls";
 import { Pause, Play } from "lucide-react";
 import { experiences, ExperienceGrid, HowToTravel } from "@/components/trips/ExperienceSections";
 import { TRIP_PRESENTATION } from "@/lib/trip-presentation";
@@ -114,6 +115,7 @@ function HeroRotator() {
               <h2 className="mt-4 font-serif text-4xl leading-tight text-paper sm:text-6xl">
                 {f.copy?.title ?? f.trip.destination}
               </h2>
+              {f.copy?.departureLabel && <p className="mt-3 text-sm text-paper/90 sm:text-base">{f.copy.departureLabel} · 7 noites a bordo</p>}
               <p className="mt-4 max-w-2xl font-serif text-lg italic text-paper/90 sm:text-2xl">
                 {f.copy?.summary ?? f.trip.summary}
               </p>
@@ -133,27 +135,13 @@ function HeroRotator() {
 
       <a
         href="#experiencias"
-        className="absolute bottom-16 left-6 z-10 text-xs text-paper underline underline-offset-4 sm:left-12"
+        className="absolute bottom-20 left-6 z-10 text-xs text-paper underline underline-offset-4 sm:left-12"
       >
         Ver todas as experiências ↓
       </a>
 
-      <div className="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2">
-        {featuredSlides.map(({ trip }, idx) => (
-          <button
-            key={idx}
-            onClick={() => { setI(idx); setPaused(true); }}
-            aria-label={TRIP_PRESENTATION[trip.id]?.title ?? trip.destination}
-            aria-pressed={idx === i}
-            className="h-8 w-8 border-y-[15px] border-transparent bg-clip-padding transition-colors"
-            style={{
-              background: idx === i ? "#F7F4EE" : "rgb(247 244 238 / 0.35)",
-            }}
-          />
-        ))}
-        <button type="button" className="flex size-8 items-center justify-center text-paper" onClick={() => setPaused(!paused)} aria-label={paused ? "Reproduzir carrossel" : "Pausar carrossel"}>
-          {paused ? <Play size={16} /> : <Pause size={16} />}
-        </button>
+      <div className="absolute bottom-5 left-1/2 z-10 -translate-x-1/2">
+        <CarouselControls items={featuredSlides.map(({ trip, copy }) => ({ id: trip.id, label: copy?.title ?? trip.destination }))} active={i} onSelect={(index) => { setI(index); setPaused(true); }} paused={paused} onToggle={() => setPaused((value) => !value)} />
       </div>
     </section>
   );

@@ -52,4 +52,6 @@ export const PUBLIC_STATIC_PATHS = [
   "/viagem",
   "/roteiro",
   "/privacidade",
+  "/trips/kite-safari-egito-2027",
+  "/trips/kite-safari-maldivas-2027",
 ] as const;

@@ -1,7 +1,9 @@
 import { KiteTripPage } from "@/components/trips/KiteTripPage";
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { InquireForm } from "@/components/trips/InquireForm";
 import { TRIP_PRESENTATION } from "@/lib/trip-presentation";
+import { KITE_SAFARIS } from "@/lib/kite-safaris";
+import { SITE_URL } from "@/lib/seo";
 import { TripOpening } from "@/components/trips/TripOpening";
 import {
   durationLabel,
@@ -14,6 +16,7 @@ import { useT } from "@/i18n/useT";
 
 export const Route = createFileRoute("/trips/$id")({
   loader: ({ params }) => {
+    if (params.id === "kite-a-bordo") throw redirect({ to: "/trips/$id", params: { id: "kite-safari-egito-2027" }, statusCode: 301 });
     const trip = findTrip(params.id);
     if (!trip) throw notFound();
     return { trip };
@@ -23,8 +26,13 @@ export const Route = createFileRoute("/trips/$id")({
       ? [
           { title: loaderData.trip.seoTitle },
           { name: "description", content: loaderData.trip.seoDescription },
+          { property: "og:title", content: loaderData.trip.seoTitle },
+          { property: "og:description", content: loaderData.trip.seoDescription },
+          { property: "og:image", content: `${SITE_URL}${loaderData.trip.image}` },
+          { property: "og:url", content: `${SITE_URL}/trips/${loaderData.trip.id}` },
         ]
       : [],
+    links: loaderData ? [{ rel: "canonical", href: `${SITE_URL}/trips/${loaderData.trip.id}` }] : [],
   }),
   notFoundComponent: TripNotFound,
   errorComponent: TripLoadError,
@@ -87,7 +95,7 @@ function TripDetail() {
   const copy = TRIP_PRESENTATION[trip.id];
   const related = copy ? [] : relatedFor(trip);
 
-  if (trip.id === "kite-a-bordo") return <KiteTripPage trip={trip} />;
+  if (KITE_SAFARIS[trip.id]) return <KiteTripPage key={trip.id} trip={trip} />;
 
   return (
     <main className="trovr-public experience-site bg-paper text-ink font-sans antialiased">

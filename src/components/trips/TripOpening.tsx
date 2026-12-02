@@ -24,6 +24,7 @@ export function TripOpening({ trip }: { trip: Trip }) {
       <div className="trip-opening-copy">
         <p className="trip-opening-label">{label}{copy?.soon && <span className="trip-opening-status"> — Em breve</span>}</p>
         <h1>{copy?.title ?? trip.destination}</h1>
+        {copy?.departureLabel && <p className="trip-opening-dates">{copy.departureLabel} · 7 noites a bordo</p>}
         <p className="trip-opening-summary">{copy?.summary ?? trip.detail}</p>
         {copy && (
           <a href="#interesse" className="experience-button">

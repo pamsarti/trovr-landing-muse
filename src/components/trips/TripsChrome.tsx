@@ -29,7 +29,7 @@ export function TripsFooter() {
 export function TripCard({ trip, presentation = false }: { trip: Trip; presentation?: boolean }) {
   const copy = presentation ? TRIP_PRESENTATION[trip.id] : undefined;
   const photo = copy ? TRIP_HERO_PHOTOS[trip.id] : undefined;
-  const comingSoon = trip.id === "kite-a-bordo";
+  const comingSoon = Boolean(copy?.soon);
   return (
     <Link
       to="/trips/$id"
@@ -56,6 +56,7 @@ export function TripCard({ trip, presentation = false }: { trip: Trip; presentat
         <p className="mt-1 text-[11px] uppercase tracking-[0.2em] text-stone">
           {(copy ? [copy.place, copy.type] : [trip.country, ACTIVITY_LABEL[trip.activity], durationLabel(trip)]).filter(Boolean).join(" · ")}
         </p>
+        {copy?.departureLabel && <p className="mt-2 text-sm text-stone">{copy.departureLabel} · 7 noites</p>}
         <p className={"mt-3 font-serif text-sm italic leading-[1.35] text-ink/80" + (copy ? "" : " line-clamp-2")}>
           {copy?.summary ?? trip.summary}
         </p>

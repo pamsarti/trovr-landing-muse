@@ -83,7 +83,7 @@ async function main() {
   for (const file of files) {
     const rel = file.slice(root.length + 1).replace(/\\/g, "/");
     // Hero images are prepared before commit for use at full screen.
-    if (rel.startsWith("public/images/hero/") || rel.startsWith("public/images/experiencias/")) {
+    if (rel.startsWith("public/images/hero/") || rel.startsWith("public/images/experiencias/") || rel.startsWith("public/images/kite-2027/")) {
       skipped++;
       continue;
     }

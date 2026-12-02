@@ -1,0 +1,162 @@
+export type SafariPhoto = { src: string; alt: string };
+export type KiteSafari = {
+  id: string;
+  title: string;
+  place: string;
+  dates: string;
+  departures: string[];
+  arrival: string;
+  audience: string;
+  equipment: string;
+  summary: string;
+  experience: string;
+  route: string;
+  routeNote: string;
+  days: { label: string; title: string; body: string }[];
+  ship: { name: string; description: string; life: string };
+  food: string;
+  included: { title: string; body: string }[];
+  extras: { title: string; body: string }[];
+  inclusionNote: string;
+  cabins: { name: string; deck: string; description: string; price: string; estimate?: string; photo: SafariPhoto }[];
+  cabinNote: string;
+  preparation: { title: string; body: string }[];
+  faq: { question: string; answer: string }[];
+  photos: { hero: SafariPhoto; experience: SafariPhoto; daily: SafariPhoto; ship: SafariPhoto; closing: SafariPhoto };
+};
+
+const image = (file: string, alt: string): SafariPhoto => ({ src: `/images/kite-2027/${file}.webp`, alt });
+
+/** Informações comerciais transcritas dos dois materiais Trovr enviados por Pamela. */
+export const KITE_SAFARIS: Record<string, KiteSafari> = {
+  "kite-safari-egito-2027": {
+    id: "kite-safari-egito-2027",
+    title: "Kite Safari no Egito",
+    place: "Mar Vermelho, Egito",
+    dates: "11 a 18 de setembro de 2027",
+    departures: ["11 a 18 de setembro de 2027"],
+    arrival: "Aeroporto Internacional de Hurghada · HRG",
+    audience: "Iniciante, intermediário e avançado. Aulas à parte, com disponibilidade a confirmar.",
+    equipment: "Leve seu kite ou consulte aluguel e disponibilidade com a Trovr.",
+    summary: "Sete noites a bordo do Heaven Liberty, navegando entre ilhas do Mar Vermelho para velejar, descansar e dividir as histórias do dia.",
+    experience: "Acordar no mar. Cair na água. Voltar pro barco e querer mais. No kite safari, você dorme a bordo e navega entre ilhas para velejar. São sete noites no Mar Vermelho, com comida na mesa, tempo para descansar e gente para dividir as histórias do dia.",
+    route: "Geisum, Tawila, Ashrafi, Abu Mungar e Gubal estão entre as possíveis paradas. Onde a gente veleja a cada dia depende do vento, do mar e das condições do grupo.",
+    routeNote: "Rota sujeita às condições de navegação, vento e autorizações locais.",
+    days: [
+      { label: "11 set · Chegada", title: "Encontro em Hurghada.", body: "Embarque, encontro com o grupo e primeira noite na marina. Saímos cedo na manhã seguinte." },
+      { label: "12 a 16 set · Kite", title: "Eat. Sleep. Kite. Repeat.", body: "Dias entre ilhas, buscando vento e boas condições. Nas pausas, o barco espera com comida e descanso." },
+      { label: "17 set · Último velejo", title: "Kite de manhã. Sunset no porto.", body: "Última sessão, retorno a Hurghada para o pôr do sol e jantar a bordo." },
+      { label: "18 set · Despedida", title: "Já pensando na próxima.", body: "Desembarque depois da última noite a bordo. Hora de seguir viagem." },
+    ],
+    ship: {
+      name: "Heaven Liberty",
+      description: "Um iate de 37 metros preparado para viagens de kite, com cabines com ar-condicionado, banheiro privativo e espaço para descansar depois de um dia inteiro na água.",
+      life: "Entre os velejos, a turma se encontra à mesa para comer, no deck para conversar e se divertir ou descansa no solário. E, no dia seguinte, acorda com o mar logo ali.",
+    },
+    food: "Café da manhã, almoço e jantar a bordo. Frutas e snacks para os intervalos são servidos no deck. As bebidas não alcoólicas estão incluídas; cervejas e vinhos são cobrados à parte.",
+    included: [
+      { title: "Transfer", body: "Do aeroporto de Hurghada ao barco." },
+      { title: "Sete noites a bordo", body: "Acomodação no Heaven Liberty, na cabine escolhida." },
+      { title: "Pensão completa", body: "Café da manhã, almoço e jantar." },
+      { title: "Entre os velejos", body: "Bebidas não alcoólicas, frutas e snacks." },
+      { title: "Quando o vento der uma pausa", body: "Wakeboard, snorkeling e stand up paddle, conforme as condições." },
+      { title: "Marine Park Fee", body: "Taxa do parque marinho incluída." },
+      { title: "Tawila", body: "Taxa de acesso incluída, caso a ilha entre na rota." },
+    ],
+    extras: [
+      { title: "Aulas de kite", body: "Disponibilidade e valor a confirmar." },
+      { title: "Aluguel de kite", body: "Disponibilidade e valor a confirmar." },
+      { title: "Cervejas e vinhos", body: "Consumo à parte." },
+    ],
+    inclusionNote: "Taxas sujeitas a variação. Solicite confirmação a um atendente Trovr.",
+    cabins: [
+      { name: "Medium deck", deck: "Deck principal · cabine compartilhada", description: "Camas separadas que podem ser unidas para casais. Ar-condicionado, banheiro privativo e vista para o mar.", price: "R$ 12.000,00", photo: image("egito-medium", "Cabine Medium deck do Heaven Liberty") },
+      { name: "Upper deck", deck: "Deck superior · cabine compartilhada", description: "Camas separadas que podem ser unidas para casais. Ar-condicionado, banheiro privativo e vista para o mar.", price: "R$ 13.500,00", photo: image("egito-upper", "Cabine Upper deck do Heaven Liberty") },
+    ],
+    cabinNote: "Valores por pessoa. Roupa de cama e toalhas incluídas nas duas categorias. Vagas limitadas. Condições comerciais sujeitas a alterações.",
+    preparation: [
+      { title: "Documentos e visto", body: "Confira o passaporte e as exigências de entrada no Egito para sua nacionalidade." },
+      { title: "Seguro pessoal", body: "Confira se a cobertura inclui kitesurf e as atividades da viagem." },
+      { title: "Medicamentos", body: "Leve os de uso pessoal e as receitas, quando necessárias." },
+      { title: "Uma noite a mais?", body: "Se precisar de hotel antes ou depois do safari, a gente ajuda a organizar." },
+    ],
+    faq: [
+      { question: "Nunca fiz kite. Posso ir?", answer: "Você pode aprender a fazer kite. Para as aulas, fale com um atendente Trovr ao confirmar sua viagem. Disponibilidade e valor são confirmados à parte." },
+      { question: "E se não tiver vento?", answer: "A equipe tem alternativas como wakeboard, snorkel e stand up para os dias em que o vento dá uma trégua, conforme as condições." },
+      { question: "As ilhas já estão definidas?", answer: "As possíveis paradas estão previstas, mas a rota pode mudar conforme o vento, o mar e as autorizações locais. O objetivo é buscar boas condições para velejar." },
+      { question: "Preciso levar meu kite?", answer: "A gente recomenda levar seu próprio kite. Se não tiver, consulte a Trovr sobre disponibilidade e valores de aluguel." },
+    ],
+    photos: {
+      hero: image("egito-hero", "Kitesurfistas nas águas turquesa do Mar Vermelho"),
+      experience: image("egito-sessoes", "Kites em uma praia do Mar Vermelho"),
+      daily: image("egito-solario", "Solário do Heaven Liberty de frente para o mar"),
+      ship: image("egito-heaven-liberty", "Iate Heaven Liberty, base do Kite Safari no Egito"),
+      closing: image("egito-hero", "Sessão de kitesurf no Mar Vermelho"),
+    },
+  },
+  "kite-safari-maldivas-2027": {
+    id: "kite-safari-maldivas-2027",
+    title: "Kite Safari nas Maldivas",
+    place: "Maldivas",
+    dates: "26 set a 3 out · 3 a 10 out de 2027",
+    departures: ["26 de setembro a 3 de outubro de 2027", "3 a 10 de outubro de 2027"],
+    arrival: "Malé · Aeroporto Internacional de Velana · MLE",
+    audience: "Se ainda não sabe velejar, fale com a Trovr antes de reservar: aulas dependem de instrutor disponível e são cobradas à parte.",
+    equipment: "Leve seu kite. Aluguel sujeito à disponibilidade.",
+    summary: "Duas saídas de sete noites no Adora, entre velejos, snorkel e ilhas das Maldivas. Na volta para o barco, tem a turma e as histórias para dividir.",
+    experience: "Acordar no mar. Cair na água. Voltar pro barco e querer mais. O Adora é sua casa por sete noites, enquanto você navega entre as ilhas das Maldivas. O dia pode render um velejo, um snorkel ou uma visita às ilhas. Na volta, tem a turma e as histórias para dividir a bordo.",
+    route: "Malé Norte, Malé Sul, Vaavu e Ari estão nos planos da viagem. As paradas acompanham as condições de vento, mar e navegação.",
+    routeNote: "Rota proposta, sujeita às condições de vento, mar, navegação e à programação da viagem. Não há garantia de velejos diários.",
+    days: [
+      { label: "Dia 1 · Chegada", title: "Encontro em Malé.", body: "Transfer para o Adora, malas na cabine e primeiras conversas com a turma." },
+      { label: "Dias 2 a 6 · Entre as ilhas", title: "A prancha vai junto.", body: "Dias entre velejos, snorkel e visitas às ilhas, conforme as condições e a programação." },
+      { label: "Dia 7 · Último dia inteiro", title: "Só mais um dia assim.", body: "Tempo para aproveitar o mar e reunir a turma para a última noite no Adora." },
+      { label: "Dia 8 · Até a próxima", title: "Já pensando na próxima.", body: "Desembarque e retorno ao aeroporto." },
+    ],
+    ship: {
+      name: "Adora",
+      description: "Um iate de 37 metros, com 11 cabines e capacidade para até 21 hóspedes. Todas as cabines têm ar-condicionado e banheiro privativo.",
+      life: "Dormir a bordo. Acordar nas Maldivas. Passar o dia no mar. Entre uma sessão e outra, tem solário, música, conversa e um lugar para esticar o pós-velejo.",
+    },
+    food: "Café da manhã, almoço e jantar em buffet. Um encontro para dividir as histórias do dia. Água, chá e café estão incluídos; bebidas e snacks do bar são cobrados à parte.",
+    included: [
+      { title: "Transfers", body: "Recepção e transfers entre aeroporto e barco, nos dias e horários previstos." },
+      { title: "Sete noites no Adora", body: "Cabine com ar-condicionado e banheiro privativo." },
+      { title: "Pensão completa", body: "Café da manhã, almoço e jantar; água, chá e café." },
+      { title: "Atividades", body: "Snorkeling, SUP e visitas a ilhas, conforme programação." },
+      { title: "Velejos", body: "Sessões conforme vento, mar e navegação." },
+      { title: "Taxas", body: "Taxa ambiental e demais taxas previstas na proposta." },
+    ],
+    extras: [
+      { title: "Aluguel de kite", body: "Sujeito à disponibilidade." },
+      { title: "Aulas de kite", body: "Disponibilidade de instrutor e valores a confirmar." },
+      { title: "Bar", body: "Bebidas e snacks do bar cobrados à parte." },
+    ],
+    inclusionNote: "Equipamento de kite disponível para aluguel, porém sujeito à disponibilidade. O vento pode variar e não há garantia de velejos diários.",
+    cabins: [
+      { name: "Standard", deck: "Deck inferior · dupla/twin · 9 m²", description: "Até 2 hóspedes. Cama de casal + solteiro ou duas camas de solteiro, conforme a cabine. Ar-condicionado e banheiro privativo.", price: "US$ 3.654,00", estimate: "R$ 21.554,50", photo: image("maldivas-standard", "Cabine Standard do Adora") },
+      { name: "Ocean View", deck: "Deck superior · dupla/twin · 9 m²", description: "Até 2 hóspedes. Cama de casal + solteiro, com vista para o mar e varanda. Ar-condicionado e banheiro privativo.", price: "US$ 4.057,00", estimate: "R$ 23.933,00", photo: image("maldivas-ocean-view", "Cabine Ocean View do Adora") },
+      { name: "Superior", deck: "Deck intermediário · ocupação individual · 9 m²", description: "Uma cama de casal. Categoria indicada para ocupação individual. Ar-condicionado e banheiro privativo.", price: "US$ 4.670,40", estimate: "R$ 27.550,00", photo: image("maldivas-superior", "Cabine Superior do Adora") },
+    ],
+    cabinNote: "Valores por pessoa. Consulte valores e condições para a ocupação desejada. Estimativas em reais conforme o material da viagem, sujeitas à variação cambial. Câmbio de referência: US$ 1 ≈ R$ 5,90. A Trovr apresenta valores e condições de pagamento antes da contratação.",
+    preparation: [
+      { title: "Documentos", body: "Confira o passaporte e as exigências de entrada nas Maldivas para sua nacionalidade." },
+      { title: "Seguro pessoal", body: "Confira se o seguro cobre kitesurf e as atividades da viagem." },
+      { title: "Seu equipamento", body: "Leve seu kite ou consulte a Trovr sobre aluguel e disponibilidade." },
+      { title: "Uma noite a mais?", body: "Se precisar de hotel antes ou depois da viagem, a gente ajuda a organizar." },
+    ],
+    faq: [
+      { question: "Posso ir sem saber velejar?", answer: "Fale com a Trovr antes de reservar. As aulas dependem de instrutor disponível e têm valor à parte." },
+      { question: "E se não tiver vento?", answer: "Tem snorkel, stand up e visitas às ilhas, conforme a programação. O vento pode variar, e não há garantia de velejos diários." },
+      { question: "Como funcionam os pagamentos?", answer: "A Trovr apresenta valores e condições de pagamento antes da contratação." },
+      { question: "Preciso levar meu kite?", answer: "Leve seu equipamento ou consulte a Trovr sobre aluguel, sujeito à disponibilidade." },
+    ],
+    photos: {
+      hero: image("maldivas-hero", "Adora navegando junto a uma ilha das Maldivas"),
+      experience: image("maldivas-adora", "Iate Adora nas Maldivas"),
+      daily: image("maldivas-solario", "Solário do Adora com vista para o mar"),
+      ship: image("maldivas-adora", "Adora, base do Kite Safari nas Maldivas"),
+      closing: image("maldivas-hero", "Adora navegando junto às ilhas das Maldivas"),
+    },
+  },
+};

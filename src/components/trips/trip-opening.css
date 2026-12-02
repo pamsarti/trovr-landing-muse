@@ -67,3 +67,4 @@
   .trip-opening-whale { min-height: 92svh; }
   .trip-opening-whale .trip-opening-copy { padding-top: 220px; }
 }
+.trip-opening-dates { margin: 0 auto 18px; font-size: clamp(.95rem,1.3vw,1.1rem); line-height: 1.5; color: rgb(255 255 255 / .95); }

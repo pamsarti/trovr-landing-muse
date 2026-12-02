@@ -1,6 +1,15 @@
-export type TripPresentation = { title: string; place: string; type: string; summary: string; scene: string; practical: string; season?: string; duration?: string; days?: string; planning?: string; seasonSource?: string; soon?: boolean; story?: boolean };
+export type TripPresentation = { title: string; place: string; type: string; summary: string; scene: string; practical: string; season?: string; duration?: string; days?: string; planning?: string; seasonSource?: string; soon?: boolean; story?: boolean; departureLabel?: string };
+
+import { KITE_SAFARIS } from "./kite-safaris";
+
+export const EXPERIENCE_IDS = ["kite-safari-egito-2027", "kite-safari-maldivas-2027", "chicama-surfe", "tonga-jubartes", "providencia-tubaroes"] as const;
 
 export const TRIP_PRESENTATION: Record<string, TripPresentation | undefined> = {
+  ...Object.fromEntries(Object.values(KITE_SAFARIS).map((safari) => [safari.id, {
+    title: safari.title, place: safari.place, type: "Kitesurf", summary: safari.summary,
+    scene: safari.experience, practical: safari.routeNote, season: safari.dates,
+    duration: "8 dias · 7 noites a bordo", departureLabel: safari.dates,
+  }])),
   "chicama-surfe": {
     "season": "Abril a outubro costuma trazer ondulações de sul mais consistentes.",
     "duration": "A combinar, conforme os dias que você quer passar na água.",

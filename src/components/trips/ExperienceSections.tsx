@@ -1,10 +1,10 @@
 import { AboutStory } from "@/components/about/AboutStory";
 import { Link } from "@tanstack/react-router";
 import { ALL_TRIPS } from "@/lib/trips-data";
-import { TRIP_PRESENTATION } from "@/lib/trip-presentation";
+import { EXPERIENCE_IDS, TRIP_PRESENTATION } from "@/lib/trip-presentation";
 import { TripCard } from "./TripsChrome";
 
-export const experiences = Object.keys(TRIP_PRESENTATION).flatMap((id) => {
+export const experiences = EXPERIENCE_IDS.flatMap((id) => {
   const trip = ALL_TRIPS.find((item) => item.id === id);
   return trip ? [trip] : [];
 });
@@ -15,7 +15,7 @@ export function ExperienceGrid({ home = false }: { home?: boolean }) {
       {home ? (
         <>
           <h2>O que você quer viver na próxima viagem?</h2>
-          <p className="experience-lead">Surfar uma esquerda que acompanha a costa de Chicama, sair de barco para nadar com jubartes em Tonga ou mergulhar nos recifes de Providencia. Explore as experiências e conte pra gente qual delas você quer viver, por conta própria ou com a sua turma.</p>
+          <p className="experience-lead">Navegar entre ilhas para fazer kite no Egito ou nas Maldivas, surfar em Chicama, nadar com jubartes em Tonga ou mergulhar em Providencia. Explore as experiências e conte pra gente qual delas você quer viver, por conta própria ou com a sua turma.</p>
         </>
       ) : (
         <>
