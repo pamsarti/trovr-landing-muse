@@ -48,3 +48,7 @@ Os originais em alta resolução fora do PDF não foram disponibilizados; as dim
 - Recebimento de formulário, mensagens e pagamento não testados por envio real.
 
 Intermediários locais regeneráveis preservados, fora do commit: extrações das imagens dos PDFs (~9,7 MB), capturas da prévia (~1 MB), textos extraídos (~14 KB), contato visual de fotos (~0,6 MB) e logs de build. PDFs originais preservados no local fornecido por Pamela; nenhuma limpeza foi executada.
+
+## Ajuste de saída — 2/12/2026
+
+A pedido de Pamela, o site oferece somente a semana de 26 de setembro a 3 de outubro de 2027 nas Maldivas. A segunda saída do PDF foi retirada do conteúdo publicado, dos cards, dos carrosséis e dos metadados; o material original permanece preservado.
