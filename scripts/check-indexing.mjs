@@ -60,15 +60,20 @@ async function check() {
     }
   }
   // Never allow missing content to become a successful home-page redirect.
-  const knownTrip = JSON.parse(
+  const trips = JSON.parse(
     readFileSync(new URL("../src/data/trips.json", import.meta.url), "utf8"),
-  )[0].id;
+  );
+  const knownTrip = trips.find((trip) => !trip.hidden)?.id;
+  if (!knownTrip) throw new Error("Catalogue has no visible trip to check");
   for (const path of [`/trips/${encodeURIComponent(knownTrip)}`, "/trips/theme/asks-something"]) {
     const response = await get(path);
     if (response.status !== 200)
       failures.push(`${path}: expected 200, received ${response.status}`);
   }
   for (const path of [
+    ...trips
+      .filter((trip) => trip.hidden && trip.id !== "kite-a-bordo")
+      .map((trip) => `/trips/${encodeURIComponent(trip.id)}`),
     "/indexing-check-missing-page",
     "/journal/indexing-check-missing",
     "/spots/asia/indonesia/indexing-check-missing",
