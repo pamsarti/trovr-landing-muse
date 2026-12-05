@@ -15,7 +15,7 @@ export function ExperienceGrid({ home = false }: { home?: boolean }) {
       {home ? (
         <>
           <h2>O que você quer viver na próxima viagem?</h2>
-          <p className="experience-lead">Navegar entre ilhas para fazer kite no Egito ou nas Maldivas, surfar em Chicama, nadar com jubartes em Tonga ou mergulhar em Providencia. Explore as experiências e conte pra gente qual delas você quer viver, por conta própria ou com a sua turma.</p>
+          <p className="experience-lead">Kite no Egito e nas Maldivas, com uma turma pra dividir os velejos e tudo o que acontece fora da água. Conheça as próximas expedições e converse com a Pamela antes de reservar.</p>
         </>
       ) : (
         <>
@@ -25,7 +25,7 @@ export function ExperienceGrid({ home = false }: { home?: boolean }) {
         </>
       )}
       <div className={home ? "mt-10 grid gap-10 sm:grid-cols-2" : "mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-3"}>
-        {experiences.map((trip) => {
+        {experiences.filter((trip) => !home || trip.id === "kite-safari-egito-2027" || trip.id === "kite-safari-maldivas-2027").map((trip) => {
           const copy = TRIP_PRESENTATION[trip.id];
           return (
             <div key={trip.id}>
@@ -53,8 +53,8 @@ export function HowToTravel() {
     <section className="experience-section">
       <h2>Como você quer viajar?</h2>
       <div className="my-6 grid gap-6 sm:grid-cols-2">
-        <div><h3>Vou por conta própria</h3><p>Conte o que quer viver e quando pensa em ir. Se quiser viajar com outras pessoas, diga isso na conversa.</p></div>
-        <div><h3>Já tenho um grupo</h3><p>Conte quantas pessoas estão pensando em ir, o que vocês querem fazer e quais datas funcionam para a turma.</p></div>
+        <div><h3>Vou sem conhecer ninguém</h3><p>Você pode chegar por conta própria e viver a viagem com a turma Trovr. Antes da reserva, a gente conversa sobre o formato e o que você procura.</p></div>
+        <div><h3>Vou com amigos</h3><p>Seus amigos também são bem-vindos. Conheçam as saídas disponíveis e conversem com a Pamela sobre as vagas e a experiência.</p></div>
       </div>
       <Link to="/" hash="contato" className="experience-button">Fale com a Trovr</Link>
     </section>
