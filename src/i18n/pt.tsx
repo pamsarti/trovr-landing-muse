@@ -22,7 +22,7 @@ export const pt = {
   },
 
   footer: {
-    tagline: "Viaje para se descobrir, não para fugir.",
+    tagline: "Uma comunidade que viaja junto.",
     spotsTagline: "Um guia para viajar além dos roteiros de sempre.",
     copyright: "© 2026 trovr",
     copyrightEmail: "© 2026 · hello@trovr.agency",
@@ -41,10 +41,10 @@ export const pt = {
   },
 
   home: {
-    heroKicker: "Hub de viagens fora do óbvio",
+    heroKicker: "Uma comunidade que viaja junto",
     heroHeadline: () => (
       <>
-        Viagem para se descobrir, <em className="italic font-normal">não para fugir.</em>
+        Tem coisa que você só vive <em className="italic font-normal">quando encontra gente pra viver junto.</em>
       </>
     ),
     heroBody:
@@ -105,7 +105,7 @@ export const pt = {
       {
         question: "O que é a Trovr e como ela ajuda a planejar uma viagem fora do óbvio?",
         answer:
-          "A Trovr é um hub de viagens fora do óbvio. Reunimos destinos, experiências, esportes, cultura local, conteúdo e informações práticas para ajudar você a escolher para onde ir, quando viajar e o que viver em cada lugar.",
+          "A Trovr é uma comunidade que viaja junto em expedições de esporte, natureza e aventura. Você pode vir com amigos ou sem conhecer ninguém; antes da reserva, conversa com a Pamela para entender se a experiência combina com você.",
       },
       {
         question: "O que significa viajar fora do óbvio?",
@@ -125,12 +125,12 @@ export const pt = {
       {
         question: "A Trovr vende passagens, hospedagens ou pacotes de viagem?",
         answer:
-          "Não. A Trovr funciona como plataforma de conteúdo e curadoria. As reservas, os pagamentos e a operação da viagem são feitos diretamente pelo viajante com os fornecedores que escolher.",
+          "A Trovr comercializa as expedições apresentadas nas páginas de viagem. Antes da reserva, você conversa com a Pamela e recebe os valores, condições e escopo da experiência. Passagens, seguro e outros serviços indicados como extras são contratados à parte.",
       },
       {
         question: "A Trovr também cria roteiros personalizados?",
         answer:
-          "Sim. Para quem quer apoio adicional, a Trovr pesquisa destinos, épocas, experiências, deslocamentos e hospedagens e organiza uma proposta coerente com os interesses, o período e o ritmo da viagem.",
+          "Neste momento, o foco da Trovr são as expedições em grupo divulgadas no site. Você pode conversar com a Pamela sobre a preparação e registrar interesse em próximas experiências.",
       },
     ],
   },

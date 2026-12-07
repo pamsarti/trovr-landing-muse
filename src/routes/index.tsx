@@ -61,7 +61,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const HERO_SLIDES = EXPERIENCE_IDS.map((id) => ({ id, caption: [TRIP_PRESENTATION[id]?.title, TRIP_PRESENTATION[id]?.place].filter(Boolean).join(" · ") }));
+const HERO_SLIDES = EXPERIENCE_IDS.filter((id) => id === "kite-safari-egito-2027" || id === "kite-safari-maldivas-2027").map((id) => ({ id, caption: [TRIP_PRESENTATION[id]?.title, TRIP_PRESENTATION[id]?.place].filter(Boolean).join(" · ") }));
 
 const slidesWithPhotos = HERO_SLIDES.flatMap(({ id, caption }) => {
   const photo = TRIP_HERO_PHOTOS[id];
@@ -164,7 +164,7 @@ function Hero() {
           <h1 className="font-serif text-[1.625rem] leading-[1.08] tracking-tight text-paper sm:text-[2rem] lg:text-[2.35rem] [&>em]:block">
             {t.home.heroHeadline()}
           </h1>
-          <Link to="/trips" className="experience-button experience-button-filled mt-3">Explorar experiências</Link>
+          <Link to="/trips" className="experience-button experience-button-filled mt-3">Conheça as próximas expedições</Link>
           </div>
           <p aria-live={paused ? "polite" : "off"} className="max-w-72 text-pretty text-sm leading-snug text-paper md:text-right">
             <Link to="/trips/$id" params={{ id: slides[active].id }} className="underline underline-offset-4">{slides[active].caption}</Link>

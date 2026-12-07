@@ -21,11 +21,11 @@ describe("Kite Safaris 2027 — materiais aprovados e integração do catálogo"
     expect(safari.cabins.map(({ name, price }) => [name, price])).toEqual([["Medium deck", "R$ 12.000,00"], ["Upper deck", "R$ 13.500,00"]]);
     expect(safari.included.map((item) => item.title)).toContain("Marine Park Fee");
   });
-  it("mantém somente a semana de 26 de setembro, três categorias e moedas das Maldivas", () => {
+  it("mantém somente a semana de 26 de setembro, três categorias e preços em reais das Maldivas", () => {
     const safari = KITE_SAFARIS["kite-safari-maldivas-2027"];
     expect(safari.departures).toEqual(["26 de setembro a 3 de outubro de 2027"]);
     expect(safari.ship.name).toBe("Adora");
-    expect(safari.cabins.map(({ name, price }) => [name, price])).toEqual([["Standard", "US$ 3.654,00"], ["Ocean View", "US$ 4.057,00"], ["Superior", "US$ 4.670,40"]]);
+    expect(safari.cabins.map(({ name, price }) => [name, price])).toEqual([["Standard", "R$ 25.900,00"], ["Ocean View", "R$ 27.900,00"], ["Superior", "R$ 31.900,00"]]);
     expect(safari.cabins[2].deck).toContain("individual");
     expect(safari.included.map((item) => item.title)).toContain("Taxas");
     expect(safari.extras.map((item) => item.title)).toContain("Aulas de kite");
