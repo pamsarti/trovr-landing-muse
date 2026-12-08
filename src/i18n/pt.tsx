@@ -115,7 +115,7 @@ export const pt = {
       {
         question: "Como encontrar destinos por esporte, experiência ou época do ano?",
         answer:
-          "Use o Mapa Trovr para descobrir onde praticar um esporte. Você pode filtrar por modalidade, região e época do ano e consultar as condições de cada lugar. Se quiser ajuda para planejar uma das experiências da seleção da Trovr, o caminho é Crie sua viagem.",
+          "Consulte as próximas expedições no site. Cada página apresenta destino, datas, formato, valores e o contato para conversar com a Pamela antes de reservar.",
       },
       {
         question: "Como a Trovr escolhe os lugares e experiências que publica?",
@@ -153,9 +153,9 @@ export const pt = {
   },
 
   about: {
-    heroHeadline: "A Trovr existe para tornar o mundo menos óbvio.",
+    heroHeadline: "Uma comunidade que viaja junto.",
     heroSubtext:
-      "Viagens que começam com o que você quer viver. A gente seleciona experiências de esporte e natureza e conecta você a quem conhece cada destino de perto, para ir por conta própria ou com a sua turma.",
+      "Esporte, natureza e aventura com uma turma pra viver junto. Você pode chegar com amigos ou sem conhecer ninguém. A gente cuida dos detalhes para você aproveitar a experiência.",
 
     whyP1:
       "A Trovr reúne, em um só lugar, conteúdo sobre destinos, esportes, temporadas e cultura local, curadoria de experiências e apoio para transformar uma ideia de viagem em um caminho possível.",
@@ -163,7 +163,7 @@ export const pt = {
       "Você pode chegar para descobrir um lugar, pedir ajuda com um roteiro, apresentar uma operação ou hospedagem, propor uma pauta, construir uma parceria ou simplesmente pesquisar antes de decidir.",
     whyP3:
       "Em todos esses casos, a Trovr começa entendendo o contexto. Depois conecta conteúdo, pesquisa e curadoria para indicar o próximo passo com clareza, sem transformar a experiência em um pacote genérico.",
-    contactCta: "Conte o que você procura",
+    contactCta: "Conheça as próximas expedições",
 
     curateHeading: "Como escolhemos.",
     curateIntro: () => (
@@ -172,18 +172,18 @@ export const pt = {
         resposta precisa ir além da fotografia e reunir experiência, contexto e informação útil.
       </>
     ),
-    curateIntro2: "Nossa curadoria segue três critérios que aparecem em tudo o que publicamos:",
-    principle1Title: "Tem que te transformar.",
+    curateIntro2: "Três pilares orientam as experiências da Trovr:",
+    principle1Title: "Energia para viver.",
     principle1Body:
-      "O lugar precisa oferecer algo que você possa viver, aprender ou levar de volta, pelo esporte, pela cultura ou por um encontro que mude a perspectiva.",
-    principle2Title: "Precisa ir além do roteiro de sempre.",
+      "Esporte, natureza e aventura para experimentar, se desafiar e aproveitar os dias. Cada pessoa participa respeitando seu nível e seus limites.",
+    principle2Title: "Uma turma para compartilhar.",
     principle2Body:
-      "Procuramos alternativas com personalidade e contexto, mesmo quando estão perto de destinos conhecidos. Sair do óbvio não precisa complicar a viagem.",
-    principle3Title: "Tem que ser real, não pose para foto.",
+      "Gente aberta a conhecer pessoas, dividir histórias e aproveitar a experiência junto. Afinidade e acolhimento, com liberdade para cada um.",
+    principle3Title: "Cuidado em cada escolha.",
     principle3Body:
-      "A experiência precisa fazer sentido fora da fotografia. Informamos o que esperar, quando ir e o que torna aquele lugar particular para que a decisão seja consciente.",
+      "Organização, conforto, informação clara e atenção aos detalhes. Uma experiência espontânea para quem participa, preparada com cuidado por quem organiza.",
     curateClosing:
-      "Essa é a régua da Trovr: experiência real, cultura local e informação suficiente para ajudar você a descobrir o seu próprio caminho.",
+      "Energia, conexão e cuidado. É essa combinação que orienta as viagens e a comunidade Trovr.",
 
     newsletterHeadline: "Receba as Cartas da Trovr.",
     newsletterSubtext: "Novos destinos, histórias, guias e temporadas esportivas no seu email.",
@@ -194,12 +194,12 @@ export const pt = {
       {
         question: "O que é a Trovr?",
         answer:
-          "A Trovr seleciona experiências de esporte e natureza e conecta viajantes a quem conhece cada destino de perto. Você pode chegar com uma vontade só sua ou com um grupo que quer viver a viagem junto.",
+          "A Trovr é uma comunidade que viaja junto para viver esporte, natureza e aventura com boa companhia e cuidado. O kite inaugura as expedições; a vontade de viver novas experiências é o que conecta a turma.",
       },
       {
         question: "Qual é o papel da Trovr e de quem opera a viagem?",
         answer:
-          "A Trovr faz a curadoria das experiências, entende o que você quer viver e ajuda a conectar a viagem aos profissionais do destino. A operação das atividades fica com os fornecedores responsáveis. Datas, disponibilidade, valores e condições de reserva são confirmados antes de qualquer contratação. A curadoria de roteiros personalizados é um serviço próprio da Trovr, com escopo e preços apresentados na página Crie sua viagem.",
+          "A Trovr escolhe as experiências e os parceiros, reúne a turma e orienta os participantes. Os operadores executam os serviços locais contratados. Pamela acompanha as primeiras expedições. Antes de reservar, você recebe a proposta, os serviços incluídos e as condições completas.",
       },
       {
         question: "Quem pode entrar em contato com a Trovr?",
@@ -363,15 +363,15 @@ export const pt = {
     "Informações sinalizadas vêm da fonte original ou são estimativas e ainda não foram verificadas de forma independente pela Trovr.",
 
   seo: {
-    siteTitle: "Trovr | Viagens de esporte e natureza",
+    siteTitle: "Trovr | Comunidade e expedições",
     siteDescription:
-      "Descubra experiências de esporte e natureza para viajar por conta própria ou em grupo. Conheça a curadoria da Trovr e converse sobre sua próxima viagem.",
-    homeTitle: "Trovr | Viagens de esporte e natureza",
+      "Uma comunidade que viaja junto para viver esporte, natureza e aventura. Conheça as expedições e converse com a Pamela antes de reservar.",
+    homeTitle: "Trovr | Comunidade e expedições",
     homeDescription:
-      "Kite Safari no Egito e nas Maldivas em 2027, surf em Chicama, jubartes em Tonga e mergulho em Providencia. Conheça as viagens da Trovr.",
+      "Kite Safari no Egito e nas Maldivas em 2027, com Pamela e uma turma para compartilhar os velejos e a vida a bordo. Conheça as expedições da Trovr.",
     aboutTitle: "Sobre a Trovr | Viagens de esporte e natureza",
     aboutDescription:
-      "Conheça a história da Trovr e como selecionamos experiências de esporte e natureza para conectar você a quem conhece cada destino de perto.",
+      "Conheça a origem, a comunidade e o cuidado por trás das expedições de esporte, natureza e aventura da Trovr.",
     journalTitle: "Conteúdo de viagem fora do óbvio | Trovr",
     journalDescription:
       "Artigos, notícias, guias, cultura local e experiências para conhecer destinos além dos pontos turísticos e planejar viagens fora do óbvio.",

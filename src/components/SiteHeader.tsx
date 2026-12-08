@@ -6,7 +6,6 @@ import { useT } from "@/i18n/useT";
 const NAV = [
   { href: "/trips", key: "sports", match: "/trips" },
   { href: "/about", key: "about", match: "/about" },
-  { href: "/viagem", key: "itinerary", match: "/viagem" },
 ] as const;
 
 function useActivePath() {

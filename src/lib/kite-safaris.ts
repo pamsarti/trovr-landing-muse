@@ -81,7 +81,9 @@ export const KITE_SAFARIS: Record<string, KiteSafari> = {
       { title: "Uma noite a mais?", body: "Podemos orientar e indicar contatos. Hotel, passagens e seguro são contratados à parte." },
     ],
     faq: [
-      { question: "Nunca fiz kite. Posso ir?", answer: "Você pode aprender a fazer kite. Para as aulas, fale com um atendente Trovr ao confirmar sua viagem. Disponibilidade e valor são confirmados à parte." },
+      { question: "Como faço minha reserva?", answer: "Primeiro, converse com a Pamela sobre a experiência, seu perfil e a disponibilidade. Depois você recebe a proposta individual e os termos completos para conferir e aceitar. O pagamento é enviado após essa etapa; não há compra automática pelo site." },
+      { question: "Quando a saída é confirmada?", answer: "A turma Trovr depende de dez clientes, além da Pamela. A confirmação será comunicada por escrito até 01/03/2027. A reserva individual não confirma a saída coletiva. Se a Trovr não formar o grupo e cancelar a saída, os valores pagos pelo programa serão devolvidos integralmente. Antes de contratar passagens ou outros serviços não reembolsáveis, confira a situação da saída com a Pamela." },
+      { question: "Nunca fiz kite. Posso ir?", answer: "Fale com a Pamela antes de reservar. A viagem prioriza quem já veleja; iniciantes podem participar quando houver suporte adequado. Aulas dependem de instrutor disponível e têm valor à parte." },
       { question: "E se não tiver vento?", answer: "A equipe tem alternativas como wakeboard, snorkel e stand up para os dias em que o vento dá uma trégua, conforme as condições." },
       { question: "As ilhas já estão definidas?", answer: "As possíveis paradas estão previstas, mas a rota pode mudar conforme o vento, o mar e as autorizações locais. O objetivo é buscar boas condições para velejar." },
       { question: "Preciso levar meu kite?", answer: "A gente recomenda levar seu próprio kite. Se não tiver, consulte a Trovr sobre disponibilidade e valores de aluguel." },
@@ -146,6 +148,8 @@ export const KITE_SAFARIS: Record<string, KiteSafari> = {
       { title: "Uma noite a mais?", body: "Podemos orientar e indicar contatos. Hotel, passagens e seguro são contratados à parte." },
     ],
     faq: [
+      { question: "Como faço minha reserva?", answer: "Primeiro, converse com a Pamela sobre a experiência, seu perfil e a disponibilidade. Depois você recebe a proposta individual e os termos completos para conferir e aceitar. O pagamento é enviado após essa etapa; não há compra automática pelo site." },
+      { question: "Quando a saída é confirmada?", answer: "A turma Trovr depende de nove clientes e a Pamela. A confirmação será comunicada por escrito até 26/05/2027. A reserva individual não confirma a saída coletiva. Se a Trovr não formar o grupo e cancelar a saída, os valores pagos pelo programa serão devolvidos integralmente. Antes de contratar passagens ou outros serviços não reembolsáveis, confira a situação da saída com a Pamela." },
       { question: "Posso ir sem saber velejar?", answer: "Fale com a Trovr antes de reservar. As aulas dependem de instrutor disponível e têm valor à parte." },
       { question: "E se não tiver vento?", answer: "Tem snorkel, stand up e visitas às ilhas, conforme a programação. O vento pode variar, e não há garantia de velejos diários." },
       { question: "Como funcionam os pagamentos?", answer: "Pix à vista com 2% de desconto; cartão em até 6x sem juros sobre o valor integral; ou 35% de entrada e saldo em até cinco parcelas, quitado até 01/07/2027. Cronograma conforme a data da reserva. Descontos não cumulativos." },
