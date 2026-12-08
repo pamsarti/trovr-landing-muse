@@ -143,7 +143,7 @@ function WhyExists() {
       <div className="mx-auto max-w-[720px] space-y-8">
         <AboutStory className="space-y-8 font-serif text-lg leading-[1.6] text-ink sm:text-xl md:text-[22px]" />
         <Link
-          to="/roteiro"
+          to="/trips"
           data-analytics-event="open_contact"
           data-analytics-name="about_intro"
           className="inline-flex rounded-full bg-sage px-7 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-paper transition-colors hover:bg-ink"

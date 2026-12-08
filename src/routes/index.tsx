@@ -9,7 +9,6 @@ import { CATEGORY_LABEL, getPublishedArticles, type JournalArticle } from "@/lib
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { TripPhotoCredits } from "@/components/trips/TripPhotoCredits";
-import { TrovrWelcomeWall } from "@/components/TrovrWelcomeWall";
 import { SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { useT } from "@/i18n/useT";
 import { seoT } from "@/i18n/seoT";
@@ -46,11 +45,11 @@ export const Route = createFileRoute("/")({
             isPartOf: { "@type": "WebSite", name: "Trovr", url: SITE_URL },
             about: [
               "viagens fora do óbvio",
-              "viagens individuais e em grupo",
+              "expedições em grupo",
               "experiências de viagem",
               "esportes",
               "natureza",
-              "roteiros personalizados",
+              "comunidade de viajantes",
             ],
           }),
         },
@@ -76,7 +75,6 @@ function firstSentence(text: string): string {
 function Index() {
   return (
     <main className="trovr-public experience-site bg-paper text-ink font-sans antialiased">
-      <TrovrWelcomeWall />
       <SiteHeader transparent experience />
       <Hero />
       <ExperienceGrid home />
