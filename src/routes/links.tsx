@@ -16,7 +16,7 @@ const links = [
   { title: "Kite Safari no Egito", detail: "11 – 18 set · 2027", href: "/trips/kite-safari-egito-2027", id: "egito" },
   { title: "Roteiro personalizado", detail: "Uma viagem pensada pra você", href: "/viagem", id: "roteiro" },
   { title: "Conheça a Trovr", detail: "Explore nosso site", href: "/", id: "site" },
-  { title: "Fale com a Pamela", detail: "Converse pelo WhatsApp", href: "https://wa.me/5511936215678?text=Oi%2C%20Pamela!%20Vim%20pelo%20Instagram%20da%20Trovr.", id: "whatsapp" },
+  { title: "Quero fazer parte dessa trip", detail: "Converse pelo WhatsApp", href: "https://wa.me/5511936215678?text=Oi%2C%20Pamela!%20Vim%20pelo%20Instagram%20da%20Trovr.", id: "whatsapp" },
 ];
 
 function LinksPage() {
