@@ -13,6 +13,7 @@ import { Route as ViagemRouteImport } from './routes/viagem'
 import { Route as RoteiroRouteImport } from './routes/roteiro'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as PagamentoRouteImport } from './routes/pagamento'
+import { Route as LinksRouteImport } from './routes/links'
 import { Route as ComingSoonRouteImport } from './routes/coming-soon'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
@@ -49,6 +50,11 @@ const PrivacidadeRoute = PrivacidadeRouteImport.update({
 const PagamentoRoute = PagamentoRouteImport.update({
   id: '/pagamento',
   path: '/pagamento',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LinksRoute = LinksRouteImport.update({
+  id: '/links',
+  path: '/links',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ComingSoonRoute = ComingSoonRouteImport.update({
@@ -142,6 +148,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/coming-soon': typeof ComingSoonRoute
+  '/links': typeof LinksRoute
   '/pagamento': typeof PagamentoRoute
   '/privacidade': typeof PrivacidadeRoute
   '/roteiro': typeof RoteiroRoute
@@ -165,6 +172,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/coming-soon': typeof ComingSoonRoute
+  '/links': typeof LinksRoute
   '/pagamento': typeof PagamentoRoute
   '/privacidade': typeof PrivacidadeRoute
   '/roteiro': typeof RoteiroRoute
@@ -189,6 +197,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/coming-soon': typeof ComingSoonRoute
+  '/links': typeof LinksRoute
   '/pagamento': typeof PagamentoRoute
   '/privacidade': typeof PrivacidadeRoute
   '/roteiro': typeof RoteiroRoute
@@ -214,6 +223,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/coming-soon'
+    | '/links'
     | '/pagamento'
     | '/privacidade'
     | '/roteiro'
@@ -237,6 +247,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/coming-soon'
+    | '/links'
     | '/pagamento'
     | '/privacidade'
     | '/roteiro'
@@ -260,6 +271,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/coming-soon'
+    | '/links'
     | '/pagamento'
     | '/privacidade'
     | '/roteiro'
@@ -284,6 +296,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   ComingSoonRoute: typeof ComingSoonRoute
+  LinksRoute: typeof LinksRoute
   PagamentoRoute: typeof PagamentoRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
   RoteiroRoute: typeof RoteiroRoute
@@ -331,6 +344,13 @@ declare module '@tanstack/react-router' {
       path: '/pagamento'
       fullPath: '/pagamento'
       preLoaderRoute: typeof PagamentoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/links': {
+      id: '/links'
+      path: '/links'
+      fullPath: '/links'
+      preLoaderRoute: typeof LinksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/coming-soon': {
@@ -470,6 +490,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ComingSoonRoute: ComingSoonRoute,
+  LinksRoute: LinksRoute,
   PagamentoRoute: PagamentoRoute,
   PrivacidadeRoute: PrivacidadeRoute,
   RoteiroRoute: RoteiroRoute,
