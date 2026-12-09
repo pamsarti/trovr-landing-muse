@@ -1,3 +1,4 @@
+import { MessageCircle } from "lucide-react";
 import { ContactChannels } from "@/components/ContactChannels";
 import { TRIP_PRESENTATION } from "@/lib/trip-presentation";
 import { TRIP_HERO_PHOTOS } from "@/lib/trip-hero-photos";
@@ -31,6 +32,7 @@ export function TripCard({ trip, presentation = false }: { trip: Trip; presentat
   const photo = copy ? TRIP_HERO_PHOTOS[trip.id] : undefined;
   const comingSoon = Boolean(copy?.soon);
   return (
+    <div>
     <Link
       to="/trips/$id"
       params={{ id: trip.id }}
@@ -62,6 +64,8 @@ export function TripCard({ trip, presentation = false }: { trip: Trip; presentat
         </p>
       </div>
     </Link>
+    <a href={`https://wa.me/5511936215678?text=${encodeURIComponent(`Olá, Trovr! Quero fazer parte da trip ${copy?.title ?? trip.destination}.`)}`} target="_blank" rel="noopener noreferrer" className="experience-button inline-flex items-center justify-center gap-2"><MessageCircle size={20} aria-hidden="true" />Quero fazer parte dessa trip</a>
+    </div>
   );
 }
 
