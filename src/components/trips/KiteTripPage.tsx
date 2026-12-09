@@ -1,3 +1,4 @@
+import { MessageCircle } from "lucide-react";
 import { TripOpening } from "./TripOpening";
 import type { Trip } from "@/lib/trips-data";
 import { KITE_SAFARIS } from "@/lib/kite-safaris";
@@ -78,7 +79,7 @@ export function KiteTripPage({ trip }: { trip: Trip }) {
                 <div className="safari-cabin-copy"><h3>{cabin.name}</h3><p className="kite-kicker">{cabin.deck}</p><p>{cabin.description}</p>
                   <p className="safari-price">{cabin.price}<span>por pessoa</span></p>
                   {cabin.estimate && <p className="safari-note">Estimativa em reais: {cabin.estimate}</p>}
-                  <a className="experience-button" href={whatsappHref(cabin.name)} target="_blank" rel="noopener noreferrer">Consultar esta cabine</a>
+                  <a className="experience-button" href={whatsappHref(cabin.name)} target="_blank" rel="noopener noreferrer"><MessageCircle size={20} aria-hidden="true" /> Quero fazer parte dessa trip</a>
                 </div>
               </article>)}
             </div>
