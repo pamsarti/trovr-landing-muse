@@ -765,16 +765,17 @@
 .trip-planning-facts dd { margin-top: 8px; }
 
 /* Public contact surfaces share the experience typography, tokens and controls. */
-.links-page { min-height: 100svh; padding: clamp(32px, 6vw, 64px) 24px 80px; }
-.links-shell { max-width: 580px; margin-inline: auto; text-align: center; }
+.links-page { min-height: 100svh; padding: clamp(32px, 6vw, 56px) 24px 80px; background: linear-gradient(155deg, #183d36, #28554a 55%, var(--sage)); color: #f7f4ee; }
+.links-page .experience-lead, .links-page .text-stone { color: #e5ddcf; }
+.links-shell { max-width: 520px; margin-inline: auto; text-align: center; }
 .links-brand { display: inline-block; font-family: var(--font-serif); font-size: 2.5rem; letter-spacing: .04em; margin-bottom: 32px; }
 .links-shell h1 { font-family: var(--font-serif); font-size: clamp(1.875rem, 6vw, 2.5rem); line-height: 1.12; margin-bottom: 18px; }
-.links-list { display: grid; gap: 16px; margin-top: 32px; }
-.links-item { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 22px 20px; border: 1px solid var(--stone); transition: background .2s; }
-.links-item:hover { background: var(--sage-bg); }
-.links-item-title { font-family: var(--font-serif); font-size: 1.25rem; }
-.links-item-detail { font-size: 1rem; color: var(--stone); }
-.links-item-cta { font-size: .875rem; text-decoration: underline; text-underline-offset: 4px; }
+.links-list { display: grid; gap: 12px; margin-top: 28px; }
+.links-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 88px; padding: 15px 24px; border: 1px solid rgb(247 244 238 / .65); border-radius: 48px; background: rgb(247 244 238 / .05); transition: background .2s, transform .2s; }
+.links-item:hover { background: rgb(247 244 238 / .14); transform: translateY(-2px); }
+.links-item-title { font-family: var(--font-serif); font-size: 1.4rem; line-height: 1.2; }
+.links-item-detail { font-size: 1rem; color: #e5ddcf; }
+.links-item-cta { font-size: 1rem; text-decoration: underline; text-underline-offset: 4px; }
 .contact-name-dialog { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 51; width: min(440px, calc(100% - 32px)); max-height: calc(100svh - 32px); overflow-y: auto; background: var(--paper); color: var(--ink); padding: 40px 28px 28px; border: 1px solid var(--stone); font-family: var(--font-serif); }
 .contact-name-close { position: absolute; top: 12px; right: 12px; padding: 8px; cursor: pointer; }
 .contact-name-title { font-size: 2rem; line-height: 1.12; margin-bottom: 16px; }
