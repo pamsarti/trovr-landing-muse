@@ -1,3 +1,4 @@
+import { MessageCircle } from "lucide-react";
 import { TRIP_PRESENTATION } from "@/lib/trip-presentation";
 import { TRIP_HERO_PHOTOS } from "@/lib/trip-hero-photos";
 import { ACTIVITY_LABEL, tripImage, type Trip } from "@/lib/trips-data";
@@ -10,6 +11,8 @@ export function TripOpening({ trip, contactHref }: { trip: Trip; contactHref?: s
     ? [copy.place, copy.type]
     : [trip.country, ACTIVITY_LABEL[trip.activity]]
   ).filter(Boolean).join(" · ");
+
+  const whatsappHref = contactHref ?? `https://wa.me/5511936215678?text=${encodeURIComponent(`Olá, Trovr! Quero fazer parte da trip ${copy?.title ?? trip.destination}.`)}`;
 
   return (
     <section className={`trip-opening${trip.id === "tonga-jubartes" ? " trip-opening-whale" : ""}`}>
@@ -26,9 +29,9 @@ export function TripOpening({ trip, contactHref }: { trip: Trip; contactHref?: s
         <h1>{copy?.title ?? trip.destination}</h1>
         {copy?.departureLabel && <p className="trip-opening-dates">{copy.departureLabel} · 7 noites a bordo</p>}
         <p className="trip-opening-summary">{copy?.summary ?? trip.detail}</p>
-        {copy && (
-          <a href={contactHref ?? "#interesse"} target={contactHref ? "_blank" : undefined} rel={contactHref ? "noopener noreferrer" : undefined} className="experience-button">
-            {copy.soon ? "Quero receber novidades" : "Conversar sobre esta viagem"}
+        {(
+          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="experience-button">
+            <MessageCircle size={20} aria-hidden="true" /> Quero fazer parte dessa trip
           </a>
         )}
       </div>
