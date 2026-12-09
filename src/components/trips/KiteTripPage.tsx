@@ -9,7 +9,7 @@ import "./kite-trip.css";
 export function KiteTripPage({ trip }: { trip: Trip }) {
   const safari = KITE_SAFARIS[trip.id];
   const inquiryContext = `${safari.title} · ${safari.dates}`;
-  const whatsappHref = (cabin?: string) => `https://wa.me/5511936215678?text=${encodeURIComponent(`Olá, Pamela! Quero conversar sobre ${inquiryContext}${cabin ? ` · Cabine ${cabin}` : ""}.`)}`;
+  const whatsappHref = (cabin?: string) => `https://wa.me/5511936215678?text=${encodeURIComponent(`Olá, Trovr! Quero conversar sobre ${inquiryContext}${cabin ? ` · Cabine ${cabin}` : ""}.`)}`;
   return (
     <main className="trovr-public experience-site bg-paper text-ink font-sans antialiased">
       <TripsHeader current="trips" experience transparent />
