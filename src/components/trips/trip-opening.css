@@ -48,6 +48,10 @@
   line-height: 1.5;
 }
 .trip-opening .experience-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
   max-width: 100%;
   border-color: rgb(255 255 255 / .7);
   color: white;
