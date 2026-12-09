@@ -37,7 +37,7 @@ export function ExperienceGrid({ home = false }: { home?: boolean }) {
               )}
               {!home && copy?.soon && (
                 <Link to="/trips/$id" params={{ id: trip.id }} hash="interesse" className="mx-1 text-sm underline underline-offset-4">
-                  Quero receber novidades →
+                  Quero fazer parte dessa trip
                 </Link>
               )}
             </div>
