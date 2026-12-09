@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { TripOpening } from "./TripOpening";
 import type { Trip } from "@/lib/trips-data";
 import { KITE_SAFARIS } from "@/lib/kite-safaris";
@@ -9,13 +8,13 @@ import "./kite-trip.css";
 
 export function KiteTripPage({ trip }: { trip: Trip }) {
   const safari = KITE_SAFARIS[trip.id];
-  const [selectedCabin, setSelectedCabin] = useState<string | null>(null);
-  const inquiryContext = `${safari.title} · ${safari.dates}${selectedCabin ? ` · Cabine ${selectedCabin}` : ""}`;
+  const inquiryContext = `${safari.title} · ${safari.dates}`;
+  const whatsappHref = (cabin?: string) => `https://wa.me/5511936215678?text=${encodeURIComponent(`Olá, Pamela! Quero conversar sobre ${inquiryContext}${cabin ? ` · Cabine ${cabin}` : ""}.`)}`;
   return (
     <main className="trovr-public experience-site bg-paper text-ink font-sans antialiased">
       <TripsHeader current="trips" experience transparent />
       <div className="kite-page">
-        <TripOpening trip={trip} />
+        <TripOpening trip={trip} contactHref={whatsappHref()} />
         <nav className="kite-nav" aria-label="Nesta ficha">
           <a href="#experiencia">A experiência</a><a href="#dia-a-dia">Dia a dia</a>
           <a href="#gastronomia">Gastronomia</a><a href="#mais-tempo">Vida a bordo</a>
@@ -79,7 +78,7 @@ export function KiteTripPage({ trip }: { trip: Trip }) {
                 <div className="safari-cabin-copy"><h3>{cabin.name}</h3><p className="kite-kicker">{cabin.deck}</p><p>{cabin.description}</p>
                   <p className="safari-price">{cabin.price}<span>por pessoa</span></p>
                   {cabin.estimate && <p className="safari-note">Estimativa em reais: {cabin.estimate}</p>}
-                  <a className="experience-button" href="#interesse" onClick={() => setSelectedCabin(cabin.name)}>Consultar esta cabine</a>
+                  <a className="experience-button" href={whatsappHref(cabin.name)} target="_blank" rel="noopener noreferrer">Consultar esta cabine</a>
                 </div>
               </article>)}
             </div>
@@ -96,8 +95,8 @@ export function KiteTripPage({ trip }: { trip: Trip }) {
           <div className="kite-contact-content">
             <p className="kite-kicker">{safari.title} · {safari.dates}</p>
             <h2>Bora tirar essa viagem<br />do “quem sabe um dia eu vou”?</h2>
-            <p>{selectedCabin ? `Vamos conversar sobre a cabine ${selectedCabin}, os valores e como participar.` : "Converse com a gente sobre cabines, valores e como participar."}</p>
-            <ContactChannels context={inquiryContext} dark />
+            <p>Converse com a gente sobre cabines, valores e como participar.</p>
+            <ContactChannels context={inquiryContext} dark whatsappOnly />
             <details className="kite-contact-email">
               <summary>Prefiro deixar meus dados para conversar</summary>
               <InquireForm anchorId="consulta-kite" tripId={trip.id} tripName={inquiryContext} operator={trip.operator} />
