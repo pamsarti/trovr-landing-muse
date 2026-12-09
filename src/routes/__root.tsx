@@ -13,6 +13,7 @@ import { CATALOG, DEFAULT_LOCALE, type Locale } from "@/i18n";
 import { detectLocale } from "@/i18n/detect";
 import { htmlLang, ogLocale } from "@/i18n/seoT";
 import { useT } from "@/i18n/useT";
+import { WhatsAppContact } from "@/components/WhatsAppContact";
 import { AnalyticsManager } from "@/components/Analytics";
 
 function NotFoundComponent() {
@@ -158,6 +159,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <Outlet />
       <AnalyticsManager />
+      <WhatsAppContact />
     </QueryClientProvider>
   );
 }
