@@ -1,3 +1,4 @@
+import { MessageCircle } from "lucide-react";
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/links")({
@@ -27,7 +28,7 @@ function LinksPage() {
         <h1 style={{ fontFamily: "Georgia, serif", fontWeight: 400, fontSize: "clamp(26px, 6vw, 36px)", lineHeight: 1.25, margin: "28px 0 12px" }}>Tem coisa que você só vive quando encontra gente pra viver junto.</h1>
         <p style={{ fontSize: 14, color: "#e5ddcf", margin: "0 0 32px" }}>Esporte, natureza e aventura. Bora viver a próxima?</p>
         <nav aria-label="Experiências e contatos da Trovr" style={{ display: "grid", gap: 14 }}>
-          {links.map((link) => <a key={link.id} href={link.href} data-analytics-event="open_contact" data-analytics-name={link.id} data-analytics-category="instagram_bio" data-analytics-variant="central_links" className="trovr-bio-link" style={{ display: "flex", minHeight: 86, flexDirection: "column", alignItems: "center", justifyContent: "center", border: "1px solid #f7f4eeaa", borderRadius: 48, padding: "16px 24px", color: "inherit", textDecoration: "none" }}><span style={{ fontSize: 17, fontWeight: 500 }}>{link.title}</span><span style={{ fontSize: 12, color: "#e5ddcf", marginTop: 5 }}>{link.detail}</span></a>)}
+          {links.map((link) => <a key={link.id} href={link.href} data-analytics-event="open_contact" data-analytics-name={link.id} data-analytics-category="instagram_bio" data-analytics-variant="central_links" className="trovr-bio-link" style={{ display: "flex", minHeight: 86, flexDirection: "column", alignItems: "center", justifyContent: "center", border: "1px solid #f7f4eeaa", borderRadius: 48, padding: "16px 24px", color: "inherit", textDecoration: "none" }}><span style={{ fontSize: 17, fontWeight: 500 }}>{link.title}</span><span style={{ fontSize: 12, color: "#e5ddcf", marginTop: 5 }}>{link.detail}</span>{(link.id === "maldivas" || link.id === "egito") && <span style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 14, marginTop: 10 }}><MessageCircle size={20} aria-hidden="true" />Quero fazer parte dessa trip</span>}</a>)}
         </nav>
         <p style={{ fontSize: 12, color: "#d8c8ae", marginTop: 32 }}>Uma comunidade que viaja junto.</p>
         <button onClick={() => window.dispatchEvent(new Event("trovr-open-privacy"))} style={{ fontSize: 11, marginTop: 12, textDecoration: "underline", cursor: "pointer" }}>Preferências de privacidade</button>
