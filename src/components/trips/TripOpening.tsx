@@ -3,7 +3,7 @@ import { TRIP_HERO_PHOTOS } from "@/lib/trip-hero-photos";
 import { ACTIVITY_LABEL, tripImage, type Trip } from "@/lib/trips-data";
 import "./trip-opening.css";
 
-export function TripOpening({ trip }: { trip: Trip }) {
+export function TripOpening({ trip, contactHref }: { trip: Trip; contactHref?: string }) {
   const copy = TRIP_PRESENTATION[trip.id];
   const photo = TRIP_HERO_PHOTOS[trip.id];
   const label = (copy
@@ -27,7 +27,7 @@ export function TripOpening({ trip }: { trip: Trip }) {
         {copy?.departureLabel && <p className="trip-opening-dates">{copy.departureLabel} · 7 noites a bordo</p>}
         <p className="trip-opening-summary">{copy?.summary ?? trip.detail}</p>
         {copy && (
-          <a href="#interesse" className="experience-button">
+          <a href={contactHref ?? "#interesse"} target={contactHref ? "_blank" : undefined} rel={contactHref ? "noopener noreferrer" : undefined} className="experience-button">
             {copy.soon ? "Quero receber novidades" : "Conversar sobre esta viagem"}
           </a>
         )}
