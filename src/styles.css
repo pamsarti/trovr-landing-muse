@@ -781,3 +781,15 @@
 .contact-name-title { font-size: 2rem; line-height: 1.12; margin-bottom: 16px; }
 .contact-name-submit { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 52px; margin-top: 20px; cursor: pointer; }
 .links-item:focus-visible, .contact-name-dialog button:focus-visible { outline: 2px solid var(--sage); outline-offset: 4px; }
+
+/* Compact, consistent links for the bio landing page. */
+.links-page { padding: 28px 20px 32px; }
+.links-shell { max-width: 480px; }
+.links-brand { font-size: 1.8rem; margin-bottom: 18px; }
+.links-shell h1 { font-size: clamp(1.8rem, 7vw, 2.3rem); max-width: 380px; margin: 0 auto 12px; }
+.links-shell > .experience-lead { font-size: 1rem; line-height: 1.4; }
+.links-list { margin-top: 24px; gap: 10px; }
+.links-item { min-height: 68px; padding: 12px 22px; border-radius: 36px; }
+.links-item-title { font-size: 1.15rem; }
+.links-item-detail { font-size: .9rem; }
+.links-shell > .mt-8 { margin-top: 22px; font-size: .9rem; }
