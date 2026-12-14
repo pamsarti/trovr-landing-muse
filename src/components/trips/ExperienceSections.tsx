@@ -1,13 +1,7 @@
 import { AboutStory } from "@/components/about/AboutStory";
 import { Link } from "@tanstack/react-router";
-import { ALL_TRIPS } from "@/lib/trips-data";
-import { EXPERIENCE_IDS, TRIP_PRESENTATION } from "@/lib/trip-presentation";
+import { bookableExperiences } from "@/lib/trip-presentation";
 import { TripCard } from "./TripsChrome";
-
-export const experiences = EXPERIENCE_IDS.flatMap((id) => {
-  const trip = ALL_TRIPS.find((item) => item.id === id);
-  return trip ? [trip] : [];
-});
 
 export function ExperienceGrid({ home = false }: { home?: boolean }) {
   return (
@@ -21,28 +15,13 @@ export function ExperienceGrid({ home = false }: { home?: boolean }) {
         <>
           <p className="experience-label">Viagens Trovr</p>
           <h1>Escolha o que você quer viver.</h1>
-          <p className="experience-lead">Tem viagem que começa com uma onda. Outra, com a vontade de ver o que existe abaixo da superfície. Conheça as experiências e conte como você imagina a sua, por conta própria ou com um grupo.</p>
+          <p className="experience-lead">Conheça as expedições disponíveis e escolha qual você quer viver com a Trovr.</p>
         </>
       )}
       <div className={home ? "mt-10 grid gap-10 sm:grid-cols-2" : "mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-3"}>
-        {experiences.filter((trip) => !home || trip.id === "kite-safari-egito-2027" || trip.id === "kite-safari-maldivas-2027").map((trip) => {
-          const copy = TRIP_PRESENTATION[trip.id];
-          return (
-            <div key={trip.id}>
-              <TripCard trip={trip} presentation />
-              {!home && copy?.story && (
-                <Link to="/journal/$slug" params={{ slug: "providencia-colombia-island-guide" }} className="mx-1 text-sm underline underline-offset-4">
-                  Ler o relato de Providencia →
-                </Link>
-              )}
-              {!home && copy?.soon && (
-                <Link to="/trips/$id" params={{ id: trip.id }} hash="interesse" className="mx-1 text-sm underline underline-offset-4">
-                  Quero fazer parte dessa trip
-                </Link>
-              )}
-            </div>
-          );
-        })}
+        {bookableExperiences.map(({ trip }) => (
+          <TripCard key={trip.id} trip={trip} presentation />
+        ))}
       </div>
     </section>
   );

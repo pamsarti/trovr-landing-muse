@@ -1,4 +1,4 @@
-import { EXPERIENCE_IDS, TRIP_PRESENTATION } from "@/lib/trip-presentation";
+import { bookableExperiences } from "@/lib/trip-presentation";
 import { CarouselControls } from "@/components/trips/CarouselControls";
 import { ExperienceGrid, HowToTravel, ExperienceAbout } from "@/components/trips/ExperienceSections";
 import { InquireForm } from "@/components/trips/InquireForm";
@@ -60,7 +60,10 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const HERO_SLIDES = EXPERIENCE_IDS.filter((id) => id === "kite-safari-egito-2027" || id === "kite-safari-maldivas-2027").map((id) => ({ id, caption: [TRIP_PRESENTATION[id]?.title, TRIP_PRESENTATION[id]?.place].filter(Boolean).join(" · ") }));
+const HERO_SLIDES = bookableExperiences.map(({ trip, presentation }) => ({
+  id: trip.id,
+  caption: [presentation.title, presentation.place].filter(Boolean).join(" · "),
+}));
 
 const slidesWithPhotos = HERO_SLIDES.flatMap(({ id, caption }) => {
   const photo = TRIP_HERO_PHOTOS[id];

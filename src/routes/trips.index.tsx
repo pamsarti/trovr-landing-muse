@@ -1,7 +1,7 @@
 import { CarouselControls } from "@/components/trips/CarouselControls";
 import { Pause, Play } from "lucide-react";
-import { experiences, ExperienceGrid, HowToTravel } from "@/components/trips/ExperienceSections";
-import { TRIP_PRESENTATION } from "@/lib/trip-presentation";
+import { ExperienceGrid, HowToTravel } from "@/components/trips/ExperienceSections";
+import { bookableExperiences } from "@/lib/trip-presentation";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { seoT } from "@/i18n/seoT";
@@ -67,9 +67,9 @@ function TripsIndex() {
 
 /* ----- Section 1: hero rotator ----- */
 
-const featuredSlides = experiences.map((trip) => ({
+const featuredSlides = bookableExperiences.map(({ trip, presentation }) => ({
   trip,
-  copy: TRIP_PRESENTATION[trip.id],
+  copy: presentation,
   photo: TRIP_HERO_PHOTOS[trip.id],
 }));
 
@@ -81,7 +81,7 @@ function HeroRotator() {
   }, []);
 
   useEffect(() => {
-    if (paused) return;
+    if (paused || featuredSlides.length < 2) return;
     const t = setInterval(() => setI((n) => (n + 1) % featuredSlides.length), 7000);
     return () => clearInterval(t);
   }, [paused]);

@@ -1,6 +1,7 @@
 export type TripPresentation = { title: string; place: string; type: string; summary: string; scene: string; practical: string; season?: string; duration?: string; days?: string; planning?: string; seasonSource?: string; soon?: boolean; story?: boolean; departureLabel?: string };
 
 import { KITE_SAFARIS } from "./kite-safaris";
+import { ALL_TRIPS } from "./trips-data";
 
 export const EXPERIENCE_IDS = ["kite-safari-egito-2027", "kite-safari-maldivas-2027", "chicama-surfe", "tonga-jubartes", "providencia-tubaroes"] as const;
 
@@ -60,3 +61,11 @@ export const TRIP_PRESENTATION: Record<string, TripPresentation | undefined> = {
     "soon": true
   }
 };
+
+// The public cards and inquiry form share the current commercial catalog.
+export const bookableExperiences = ALL_TRIPS.flatMap((trip) => {
+  const presentation = TRIP_PRESENTATION[trip.id];
+  return Object.hasOwn(KITE_SAFARIS, trip.id) && presentation && !presentation.soon
+    ? [{ trip, presentation }]
+    : [];
+});

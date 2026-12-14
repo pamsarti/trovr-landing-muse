@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { useT } from "@/i18n/useT";
 import { ContactChannels } from "@/components/ContactChannels";
-import { EXPERIENCE_IDS, TRIP_PRESENTATION } from "@/lib/trip-presentation";
+import { TripCard } from "./TripsChrome";
+import { bookableExperiences } from "@/lib/trip-presentation";
 
 export function InquireForm({
   tripId,
@@ -18,7 +19,7 @@ export function InquireForm({
 }) {
   const t = useT();
   const [company, setCompany] = useState("");
-  const [sent, setSent] = useState(false);
+  const [receipt, setReceipt] = useState<{ tripName: string | null } | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -48,7 +49,7 @@ export function InquireForm({
       const captured =
         res.ok && (res.redirected || /form submission has been received/i.test(body));
       if (!captured) throw new Error("Not captured by Netlify Forms");
-      setSent(true);
+      setReceipt({ tripName: data.get("trip_name")?.toString() ?? null });
     } catch {
       setError(t.inquiry.error);
     } finally {
@@ -56,12 +57,31 @@ export function InquireForm({
     }
   }
 
-  if (sent) {
+  if (receipt) {
+    const selected = bookableExperiences.find(
+      ({ trip, presentation }) => tripId ? trip.id === tripId : presentation.title === receipt.tripName,
+    );
+    const recommendations = selected ? [selected] : bookableExperiences;
+
     return (
-      <div className="mt-16 border border-stone/30 px-6 py-14 text-center">
-        <p className="font-serif text-xl italic text-ink sm:text-2xl">{t.inquiry.success}</p>
-        <p className="mt-8 font-serif text-3xl uppercase tracking-[0.04em] text-ink">TROVR</p>
-      </div>
+      <section id={anchorId ?? (tripId ? "interesse" : "contato")} className="mt-12 scroll-mt-24">
+        <div role="status" className="rounded-2xl bg-[#e6ebdf] px-6 py-9 text-center sm:px-10">
+          <h2 className="font-serif text-3xl text-ink sm:text-4xl">{t.inquiry.success}</h2>
+          <p className="mt-3 text-stone">{t.inquiry.nextStep}</p>
+        </div>
+        {recommendations.length > 0 && (
+          <div className="mt-8">
+            <h3 className="mb-5 font-serif text-2xl text-ink">
+              {selected ? t.inquiry.exploreSelected : t.inquiry.exploreTrips}
+            </h3>
+            <div className="grid max-w-4xl gap-6 sm:grid-cols-2">
+              {recommendations.map(({ trip }) => (
+                <TripCard key={trip.id} trip={trip} presentation />
+              ))}
+            </div>
+          </div>
+        )}
+      </section>
     );
   }
 
@@ -97,7 +117,9 @@ export function InquireForm({
               <label>Qual experiência chamou sua atenção?
                 <select name="trip_name" className="experience-field">
                   <option>Ainda estou explorando</option>
-                  {EXPERIENCE_IDS.map((id) => <option key={id}>{TRIP_PRESENTATION[id]?.title}</option>)}
+                  {bookableExperiences.map(({ trip, presentation }) => (
+                    <option key={trip.id}>{presentation.title}</option>
+                  ))}
                 </select>
               </label>
             )}
