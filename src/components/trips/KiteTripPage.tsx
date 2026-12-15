@@ -17,7 +17,7 @@ export function KiteTripPage({ trip }: { trip: Trip }) {
       <div className="kite-page">
         <TripOpening trip={trip} contactHref={whatsappHref()} />
         <nav className="kite-nav" aria-label="Nesta ficha">
-          <a href="#experiencia">A experiência</a><a href="#dia-a-dia">Dia a dia</a>
+          <a href="#experiencia">A experiência</a><a href="#dia-a-dia">Dia a dia</a><a href="#lugares">Os lugares</a>
           <a href="#gastronomia">Gastronomia</a><a href="#mais-tempo">Vida a bordo</a>
           <a href="#inclusoes">O que está incluído</a><a href="#cabines">Cabines e valores</a>
         </nav>
@@ -45,7 +45,7 @@ export function KiteTripPage({ trip }: { trip: Trip }) {
             </dl>
           </div>
         </section>
-        <section className="kite-shell safari-route">
+        <section id="lugares" className="kite-shell safari-route">
           <p className="kite-kicker">Os lugares</p><h2>Uma ilha depois da outra.</h2>
           <p className="kite-lead">{safari.route}</p><p className="safari-note">{safari.routeNote}</p>
         </section>

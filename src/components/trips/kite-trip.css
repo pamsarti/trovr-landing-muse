@@ -127,3 +127,32 @@
 .safari-cabin { display: flex; flex-direction: column; }
 .safari-cabin-copy { flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
 .safari-cabin .safari-price { margin-top: auto; padding-top: 24px; }
+
+/* Keep the trip sections within reach throughout the itinerary. */
+.kite-nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--paper);
+  padding-block: 6px;
+  gap: 0 24px;
+}
+.kite-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  text-underline-offset: 6px;
+}
+.kite-nav a:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+@media (max-width: 1100px) {
+  .kite-nav {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    padding-inline: 4%;
+  }
+}
