@@ -12,6 +12,7 @@ export type KiteSafari = {
   experience: string;
   route: string;
   routeNote: string;
+  destinationPhoto?: SafariPhoto & { caption: string };
   days: { label: string; title: string; body: string }[];
   ship: { name: string; description: string; life: string };
   food: string;
@@ -100,6 +101,7 @@ export const KITE_SAFARIS: Record<string, KiteSafari> = {
     id: "kite-safari-maldivas-2027",
     title: "Kite Safari nas Maldivas",
     place: "Maldivas",
+    destinationPhoto: { ...image("maldivas-dhigurah", "Vista aérea da praia, vegetação e recifes de Dhigurah, no atol de Ari"), caption: "Dhigurah · Atol de Ari" },
     dates: "26 de setembro a 3 de outubro de 2027",
     departures: ["26 de setembro a 3 de outubro de 2027"],
     arrival: "Malé · Aeroporto Internacional de Velana · MLE",

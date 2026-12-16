@@ -52,3 +52,7 @@ Intermediários locais regeneráveis preservados, fora do commit: extrações da
 ## Ajuste de saída — 2/12/2026
 
 A pedido de Pamela, o site oferece somente a semana de 26 de setembro a 3 de outubro de 2027 nas Maldivas. A segunda saída do PDF foi retirada do conteúdo publicado, dos cards, dos carrosséis e dos metadados; o material original permanece preservado.
+
+## Foto de destino — 16/12/2026
+
+M4 foi a única foto de Maldivas aprovada por Pamela no lote M1–M5: Hoodh Ahmed, Dhigurah/Ari, https://unsplash.com/photos/Kmf8MZkk9GQ, licença gratuita Unsplash, original5402×3601 conferido no seletor de download. Imagem local WebP3200px sem ampliação, proporção integral preservada, em Os lugares; não transforma a ilha em parada garantida. As demais fotos do lote não foram aplicadas. Acervo do Adora fornecido via Drive e acessado, disponível para necessidade futura a bordo, sem download integral ou alteração de compartilhamento.

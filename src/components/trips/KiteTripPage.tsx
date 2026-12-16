@@ -48,6 +48,10 @@ export function KiteTripPage({ trip }: { trip: Trip }) {
         <section id="lugares" className="kite-shell safari-route">
           <p className="kite-kicker">Os lugares</p><h2>Uma ilha depois da outra.</h2>
           <p className="kite-lead">{safari.route}</p><p className="safari-note">{safari.routeNote}</p>
+          {safari.destinationPhoto && <figure className="safari-destination">
+            <img src={safari.destinationPhoto.src} alt={safari.destinationPhoto.alt} width={3200} height={2133} loading="lazy" />
+            <figcaption>{safari.destinationPhoto.caption}</figcaption>
+          </figure>}
         </section>
         <section id="gastronomia" className="kite-section kite-food">
           <div className="kite-shell">

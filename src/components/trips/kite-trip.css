@@ -156,3 +156,7 @@
     padding-inline: 4%;
   }
 }
+
+.kite-page .safari-destination { margin-top: 32px; }
+.safari-destination img { height: auto; }
+.safari-destination figcaption { margin-top: 12px; font-size: .85rem; color: var(--stone); }
