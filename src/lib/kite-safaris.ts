@@ -13,13 +13,16 @@ export type KiteSafari = {
   route: string;
   routeNote: string;
   destinationPhoto?: SafariPhoto & { caption: string };
+  destinationPhotos?: (SafariPhoto & { caption: string })[];
+  lifePhotos?: SafariPhoto[];
+  foodPhoto?: SafariPhoto;
   days: { label: string; title: string; body: string }[];
   ship: { name: string; description: string; life: string };
   food: string;
   included: { title: string; body: string }[];
   extras: { title: string; body: string }[];
   inclusionNote: string;
-  cabins: { name: string; deck: string; description: string; price: string; estimate?: string; photo: SafariPhoto }[];
+  cabins: { name: string; deck: string; description: string; price: string; estimate?: string; photo: SafariPhoto; additionalPhoto?: SafariPhoto }[];
   cabinNote: string;
   preparation: { title: string; body: string }[];
   faq: { question: string; answer: string }[];
@@ -43,6 +46,15 @@ export const KITE_SAFARIS: Record<string, KiteSafari> = {
     experience: "Acordar no mar. Cair na água. Voltar pro barco e querer mais. No kite safari, você dorme a bordo e navega entre ilhas para velejar. São sete noites no Mar Vermelho, com comida na mesa, tempo para descansar e gente para dividir as histórias do dia.",
     route: "Geisum, Tawila, Ashrafi, Abu Mungar e Gubal estão entre as possíveis paradas. Onde a gente veleja a cada dia depende do vento, do mar e das condições do grupo.",
     routeNote: "Rota sujeita às condições de navegação, vento e autorizações locais.",
+    destinationPhotos: [
+      { ...image("egito-geisum", "Praia e mar de South Geisum"), caption: "Geisum" },
+      { ...image("egito-tawila", "Águas de Tawila no Mar Vermelho"), caption: "Tawila" },
+      { ...image("egito-abu-mungar", "Banco de areia e mar de Abu Mungar"), caption: "Abu Mungar" },
+      { ...image("egito-a1", "Praia e lagoa de Ashrafi com kites"), caption: "Ashrafi · Lagoa e praia" },
+      { ...image("egito-a8", "Vista aérea da lagoa de Ashrafi, identificada pela Dragonfly Kite Safaris"), caption: "Ashrafi · Vista da lagoa" },
+      { ...image("egito-g1", "Recife de Gubal com barcos ancorados"), caption: "Gubal · Recifes e mar" },
+      { ...image("egito-g2", "Ponta da ilha de Gubal ao entardecer"), caption: "Gubal · Ao entardecer" },
+    ],
     days: [
       { label: "11 set · Chegada", title: "Encontro em Hurghada.", body: "Embarque, encontro com o grupo e primeira noite na marina. Saímos cedo na manhã seguinte." },
       { label: "12 a 16 set · Kite", title: "Eat. Sleep. Kite. Repeat.", body: "Dias entre ilhas, buscando vento e boas condições. Nas pausas, o barco espera com comida e descanso." },
@@ -91,8 +103,8 @@ export const KITE_SAFARIS: Record<string, KiteSafari> = {
     ],
     photos: {
       hero: image("egito-hero", "Kitesurfistas nas águas turquesa do Mar Vermelho"),
-      experience: image("egito-sessoes", "Kites em uma praia do Mar Vermelho"),
-      daily: image("egito-solario", "Solário do Heaven Liberty de frente para o mar"),
+      experience: image("egito-a4", "Sessão de kitesurf nas águas rasas de Ashrafi"),
+      daily: image("egito-a3", "Barco ancorado junto à lagoa de Ashrafi"),
       ship: image("egito-heaven-liberty", "Iate Heaven Liberty, base do Kite Safari no Egito"),
       closing: image("egito-hero", "Sessão de kitesurf no Mar Vermelho"),
     },
@@ -102,6 +114,8 @@ export const KITE_SAFARIS: Record<string, KiteSafari> = {
     title: "Kite Safari nas Maldivas",
     place: "Maldivas",
     destinationPhoto: { ...image("maldivas-dhigurah", "Vista aérea da praia, vegetação e recifes de Dhigurah, no atol de Ari"), caption: "Dhigurah · Atol de Ari" },
+    lifePhotos: [image("maldivas-md3", "Área sombreada do solário do Adora"), image("maldivas-mv3", "Lounge do Adora com vista para o mar")],
+    foodPhoto: image("maldivas-mg1", "Salão de refeições a bordo do Adora"),
     dates: "26 de setembro a 3 de outubro de 2027",
     departures: ["26 de setembro a 3 de outubro de 2027"],
     arrival: "Malé · Aeroporto Internacional de Velana · MLE",
@@ -138,9 +152,9 @@ export const KITE_SAFARIS: Record<string, KiteSafari> = {
     ],
     inclusionNote: "Equipamento de kite disponível para aluguel, porém sujeito à disponibilidade. O vento pode variar e não há garantia de velejos diários.",
     cabins: [
-      { name: "Standard", deck: "Deck inferior · dupla/twin · 9 m²", description: "Até 2 hóspedes. Cama de casal + solteiro ou duas camas de solteiro, conforme a cabine. Ar-condicionado e banheiro privativo.", price: "R$ 25.900,00", photo: image("maldivas-standard", "Cabine Standard do Adora") },
-      { name: "Ocean View", deck: "Deck superior · dupla/twin · 9 m²", description: "Até 2 hóspedes. Cama de casal + solteiro, com vista para o mar e varanda. Ar-condicionado e banheiro privativo.", price: "R$ 27.900,00", photo: image("maldivas-ocean-view", "Cabine Ocean View do Adora") },
-      { name: "Superior", deck: "Deck intermediário · ocupação individual · 9 m²", description: "Uma cama de casal. Categoria indicada para ocupação individual. Ar-condicionado e banheiro privativo.", price: "R$ 31.900,00", photo: image("maldivas-superior", "Cabine Superior do Adora") },
+      { name: "Standard", deck: "Deck inferior · dupla/twin · 9 m²", description: "Até 2 hóspedes. Cama de casal + solteiro ou duas camas de solteiro, conforme a cabine. Ar-condicionado e banheiro privativo.", price: "R$ 25.900,00", photo: image("maldivas-ms1", "Cabine Standard do Adora"), additionalPhoto: image("maldivas-ms2", "Outra cabine Standard do Adora") },
+      { name: "Ocean View", deck: "Deck superior · dupla/twin · 9 m²", description: "Até 2 hóspedes. Cama de casal + solteiro, com vista para o mar e varanda. Ar-condicionado e banheiro privativo.", price: "R$ 27.900,00", photo: image("maldivas-mo2", "Cabine Ocean View do Adora"), additionalPhoto: image("maldivas-mo3", "Outra cabine Ocean View do Adora") },
+      { name: "Superior", deck: "Deck intermediário · ocupação individual · 9 m²", description: "Uma cama de casal. Categoria indicada para ocupação individual. Ar-condicionado e banheiro privativo.", price: "R$ 31.900,00", photo: image("maldivas-mu2", "Cabine Superior do Adora"), additionalPhoto: image("maldivas-mu3", "Outro ângulo da cabine Superior do Adora") },
     ],
     cabinNote: "Valores por pessoa na ocupação indicada; Superior individual. Pix à vista com 2% de desconto; cartão em até 6x sem juros sobre o valor integral; ou 35% de entrada e saldo em até cinco parcelas, quitado até 01/07/2027. Cronograma conforme a data da reserva. Descontos não cumulativos.",
     preparation: [
@@ -159,10 +173,10 @@ export const KITE_SAFARIS: Record<string, KiteSafari> = {
     ],
     photos: {
       hero: image("maldivas-hero", "Adora navegando junto a uma ilha das Maldivas"),
-      experience: image("maldivas-adora", "Iate Adora nas Maldivas"),
-      daily: image("maldivas-solario", "Solário do Adora com vista para o mar"),
-      ship: image("maldivas-adora", "Adora, base do Kite Safari nas Maldivas"),
-      closing: image("maldivas-hero", "Adora navegando junto às ilhas das Maldivas"),
+      experience: image("maldivas-hero", "Adora navegando junto a uma ilha das Maldivas"),
+      daily: image("maldivas-md1", "Adora junto a uma praia das Maldivas"),
+      ship: image("maldivas-mv1", "Área de convivência no deck do Adora"),
+      closing: image("maldivas-mf1", "Adora ao pôr do sol nas Maldivas"),
     },
   },
 };

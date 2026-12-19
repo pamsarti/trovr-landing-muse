@@ -48,6 +48,10 @@ export function KiteTripPage({ trip }: { trip: Trip }) {
         <section id="lugares" className="kite-shell safari-route">
           <p className="kite-kicker">Os lugares</p><h2>Uma ilha depois da outra.</h2>
           <p className="kite-lead">{safari.route}</p><p className="safari-note">{safari.routeNote}</p>
+          {safari.destinationPhotos && <div className="safari-destination-grid">{safari.destinationPhotos.map((photo) => <figure className="safari-destination" key={photo.src}>
+            <img src={photo.src} alt={photo.alt} loading="lazy" />
+            <figcaption>{photo.caption}</figcaption>
+          </figure>)}</div>}
           {safari.destinationPhoto && <figure className="safari-destination">
             <img src={safari.destinationPhoto.src} alt={safari.destinationPhoto.alt} width={3200} height={2133} loading="lazy" />
             <figcaption>{safari.destinationPhoto.caption}</figcaption>
@@ -57,7 +61,7 @@ export function KiteTripPage({ trip }: { trip: Trip }) {
           <div className="kite-shell">
             <h2>Gastronomia</h2><p className="kite-lead safari-food-copy">{safari.food}</p>
             <div className="kite-food-pair">
-              <figure><img src="https://images.pexels.com/photos/31372386/pexels-photo-31372386.jpeg?auto=compress&w=1800" alt="Peixe grelhado servido com pão e limão" loading="lazy" /></figure>
+              <figure><img src={safari.foodPhoto?.src ?? "https://images.pexels.com/photos/31372386/pexels-photo-31372386.jpeg?auto=compress&w=1800"} alt={safari.foodPhoto?.alt ?? "Peixe grelhado servido com pão e limão"} loading="lazy" /></figure>
               <figure><img src="https://images.pexels.com/photos/37363605/pexels-photo-37363605.jpeg?auto=compress&w=1600" alt="Mesa de brunch com frutas, salada e pães" loading="lazy" /></figure>
             </div>
           </div>
@@ -66,6 +70,7 @@ export function KiteTripPage({ trip }: { trip: Trip }) {
           <img src={safari.photos.ship.src} alt={safari.photos.ship.alt} loading="lazy" />
           <div className="kite-shell"><p className="kite-kicker">Sua casa no mar</p><h2>{safari.ship.name}</h2><p>{safari.ship.description}</p><p className="mt-5">{safari.ship.life}</p></div>
         </section>
+        {safari.lifePhotos && <div className="kite-shell safari-life-photos">{safari.lifePhotos.map((photo) => <figure key={photo.src}><img src={photo.src} alt={photo.alt} loading="lazy" /></figure>)}</div>}
         <section id="inclusoes" className="kite-shell kite-section">
           <h2>O que vai com a viagem.</h2>
           <p className="kite-kicker">Incluído</p>
@@ -79,7 +84,11 @@ export function KiteTripPage({ trip }: { trip: Trip }) {
             <p className="kite-kicker">Cabines e valores</p><h2>Seu canto a bordo.</h2>
             <div className={`safari-cabins ${safari.cabins.length === 2 ? "safari-cabins-two" : ""}`}>
               {safari.cabins.map((cabin) => <article className="safari-cabin" key={cabin.name}>
-                <img src={cabin.photo.src} alt={cabin.photo.alt} loading="lazy" />
+                <div className="safari-cabin-photos" aria-label={`Fotos da cabine ${cabin.name}`} tabIndex={cabin.additionalPhoto ? 0 : undefined}>
+                  <img src={cabin.photo.src} alt={cabin.photo.alt} loading="lazy" />
+                  {cabin.additionalPhoto && <img src={cabin.additionalPhoto.src} alt={cabin.additionalPhoto.alt} loading="lazy" />}
+                </div>
+                {cabin.additionalPhoto && <p className="safari-photo-hint">Deslize para ver outro ângulo →</p>}
                 <div className="safari-cabin-copy"><h3>{cabin.name}</h3><p className="kite-kicker">{cabin.deck}</p><p>{cabin.description}</p>
                   <p className="safari-price">{cabin.price}<span>por pessoa</span></p>
                   {cabin.estimate && <p className="safari-note">Estimativa em reais: {cabin.estimate}</p>}

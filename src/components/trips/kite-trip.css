@@ -160,3 +160,14 @@
 .kite-page .safari-destination { margin-top: 32px; }
 .safari-destination img { height: auto; }
 .safari-destination figcaption { margin-top: 12px; font-size: .85rem; color: var(--stone); }
+
+/* Fotos aprovadas: mesmas seções, proporções e margens da ficha. */
+.safari-destination-grid, .safari-life-photos { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+.safari-destination-grid img, .safari-life-photos img { aspect-ratio: 4/3; height: auto; }
+.safari-life-photos { margin-top: 24px; }
+.safari-cabin-photos { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
+.safari-cabin-photos img { flex: 0 0 100%; min-width: 0; aspect-ratio: 4/3; scroll-snap-align: start; }
+.safari-photo-hint { font-size: .75rem; padding: 8px 24px 0; color: var(--stone); }
+@media (max-width: 700px) {
+  .safari-destination-grid, .safari-life-photos { grid-template-columns: 1fr; }
+}
